@@ -16,10 +16,10 @@ lo5,s01f40,p5,Car,2,P4,Y,E1,nang,,N,"pp_id 333. Đầu box ngược với đầu
 lo5,s02f33,p22,Cyclist,2,P4,Y,E6,nang,,N,pp_id 717. Box ma: không có vật thật.
 lo5,s04f13,p3,Car,2,P4,Y,,,,N,pp_id 508. Box đúng.
 lo5,s04f13,p16,Car,2,P4,Y,E6,nang,,N,pp_id 408. Box ma: không có vật thật.
-lo4,s02f27,p5,Car,2,P3,Y,E3,chinh,L-SIZE,Y,"pp_id 8. Dài 3,54 m, dưới ngưỡng 3,8 m của Bảng 4.3. Không thấy điểm tràn ra cạnh sau, trái, phải hay nóc; cạnh trước không rõ; đáy sát đất. Lỗi lẻ, chưa sửa."
-lo4,s03f52,p28,Car,2,P3,Y,E3,chinh,L-SIZE,Y,"pp_id 989. Điểm tràn ra cả 4 cạnh, box nhỏ hơn vật. Cần lưu ý có thể lẫn điểm ngoại cảnh. Còn lỗi E2 ở dòng kế (cùng box). Sau sửa (scale giữ nguyên đáy): kích thước đã xác minh đạt ở vòng 3; lỗi E2 đáy lún 35 cm ở dòng kế chưa được sửa (fixed = N), nên p28 chưa khắc phục hoàn toàn."
+lo4,s02f27,p5,Car,2,P3,Y,E3,chinh,L-SIZE,Y,"pp_id 8. Dài 3,54 m, dưới ngưỡng 3,8 m của Bảng 4.3. Không thấy điểm tràn ra cạnh sau, trái, phải hay nóc; cạnh trước không rõ; đáy sát đất. Lỗi lẻ, chưa sửa. Sau sửa (scale cả lô, giữ nguyên đáy): box này không mở lại; lô nghiệm thu qua vòng 3 (p17, p9 đạt) và số trong lo4_fixed.json là 4,04 × 1,80 × 1,62 m, nằm trong Bảng 4.3."
+lo4,s03f52,p28,Car,2,P3,Y,E3,chinh,L-SIZE,N,"pp_id 989. Điểm tràn ra cả 4 cạnh, box nhỏ hơn vật. Cần lưu ý có thể lẫn điểm ngoại cảnh. Còn lỗi E2 ở dòng kế (cùng box). Sau sửa (scale cả lô, giữ nguyên đáy): box này không mở lại ở vòng 3; theo lo4_fixed.json rộng còn 1,64 m, vẫn dưới ngưỡng 1,7 m của Bảng 4.3, nên E3 chưa khắc phục ở box này. Lỗi E2 đáy lún 35 cm ở dòng kế cũng chưa sửa."
 lo4,s03f52,p28,Car,2,P3,N,E2,chinh,,N,pp_id 989. Lỗi thứ hai của cùng box p28: đáy lún khoảng 35 cm so với mặt đất. Không tính thêm lượt.
-lo4,s02f06,p31,Car,2,P3,Y,E3,chinh,L-SIZE,Y,"pp_id 394. Điểm tràn ra cả 4 cạnh, đáy sát mặt đất. Bằng chứng ở cạnh sau chỉ có 1 điểm."
+lo4,s02f06,p31,Car,2,P3,Y,E3,chinh,L-SIZE,Y,"pp_id 394. Điểm tràn ra cả 4 cạnh, đáy sát mặt đất. Bằng chứng ở cạnh sau chỉ có 1 điểm. Sau sửa (scale cả lô, giữ nguyên đáy): box này không mở lại; lô nghiệm thu qua vòng 3 (p17, p9 đạt) và số trong lo4_fixed.json là 4,01 × 1,83 × 1,53 m, nằm trong Bảng 4.3."
 lo4,s04f07,p14,Cyclist,2,P3,Y,,,,N,pp_id 37. Đối chứng Cyclist: không bị co kích thước. Nghi box ma E6 (đám điểm và camera giống hàng rào) nhưng chưa xác nhận vì chưa kiểm chứng calibration.
 lo6,s04f47,p6,Car,3,P2,Y,OK,,,Y,"pp_id 48. Vòng 3 xem trên bản đã sửa lo6_fixed.json (dz −0,44): đạt, đáy sát mặt đường, khe hở dưới 0,3 m."
 lo6,s01f43,p7,Cyclist,3,P2,Y,OK,,,Y,"pp_id 620. Vòng 3 xem trên bản đã sửa lo6_fixed.json (dz −0,44): đạt, đáy sát mặt đường, khe hở dưới 0,3 m."
