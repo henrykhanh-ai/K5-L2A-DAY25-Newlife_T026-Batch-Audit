@@ -1,0 +1,32 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo6,s02f34,p7,Car,2,P1,Y,E2,chinh,L-Z,Y,"pp_id 253; đáy hở 0,44 m so với mặt đất, xác nhận L-Z"
+lo6,s01f43,p12,Car,2,P1,Y,E2,chinh,L-Z,Y,"pp_id 857; đáy hở 0,48 m, xác nhận L-Z"
+lo6,s03f57,p16,Car,2,P1,Y,E2,chinh,L-Z,Y,"pp_id 261; đáy hở 0,51 m, xác nhận L-Z"
+lo6,s01f56,p6,Cyclist,2,P1,Y,E2,chinh,L-Z,Y,"pp_id 918; đối chứng Cyclist, hở khoảng 1/3 box; dưới box có mặt cao ~0,3 m"
+lo6,s05f41,p4,Cyclist,2,P1,Y,E2,chinh,L-Z,Y,"pp_id 864; lượt thêm lấy từ quỹ dự phòng (đã ghi mục 5 audit_plan, commit 893e663); đáy cao hơn mặt quanh box 0,41 m"
+lo1,s04f15,p3,Cyclist,2,P2,Y,E7,chinh,,N,"pp_id 732. Nhìn từ trên xuống, đám điểm dồn về cạnh dưới của box, tâm box lệch khoảng 0,3 m. Camera không thấy rõ người đạp xe."
+lo1,s05f39,p39,Cyclist,2,P2,Y,E6,nang,,N,"pp_id 612. Box ma: ở đó không có người đạp xe, chỉ là cây. Số đo lệch của script vì thế không có nghĩa. Xem lại lúc 17:14 theo yêu cầu P1: khung Top và camera đều không có người đạp xe ở trong hay sát cạnh box, giữ E6 (không tính thêm lượt)."
+lo1,s03f21,p21,Cyclist,2,P2,Y,E6,nang,,N,"pp_id 785. Box ma, giống pp_id 612: gán nhầm vào cây. Xem lại lúc 17:14 theo yêu cầu P1: khung Top và camera đều không có người đạp xe ở trong hay sát cạnh box, giữ E6 (không tính thêm lượt)."
+lo1,s01f29,p27,Car,2,P2,Y,E6,nang,,N,"pp_id 900. Box ma: đó là bụi cây, không phải xe Car."
+lo2,s03f33,p12,Cyclist,2,P2,Y,E3,chinh,,N,"Box dài 2,39 m nhưng đám điểm chỉ dài khoảng 1,3 m và nằm chéo, nên box quá dài so với vật. Chiều cao hơi thấp, nên nâng lên khoảng 1,5 m (lệch dưới 15%, không tính là lỗi riêng)."
+lo2,s01f44,p23,Cyclist,2,P2,Y,E7,chinh,,N,"Đám điểm nằm ra ngoài cạnh trên và bên phải box, tâm lệch khoảng 0,45 m. Chiều cao hơi thấp, nên nâng lên khoảng 1,58 m (lệch dưới 15%, không tính là lỗi riêng)."
+lo2,s05f28,p10,Cyclist,2,P2,Y,,,,N,"Box đúng: điểm nằm trong box. Chiều cao 1,45 m hơi cao hơn vật, nên hạ xuống khoảng 1,28 m (lệch 12%, dưới ngưỡng lỗi 15%)."
+lo2,s01f05,p11,Car,2,P2,Y,,,,N,"Box đúng (đối chứng Car): điểm thưa nhưng bám sát viền box. Chiều dài 4,4 m hơi ngắn, nên kéo dài ra khoảng 4,6 m cho ôm sát (lệch 4,5%, dưới ngưỡng lỗi)."
+lo5,s01f40,p5,Car,2,P4,Y,E1,nang,,N,"pp_id 333. Đầu box ngược với đầu xe trong ảnh camera, lệch yaw khoảng 180° (script không đo được lỗi lật này). P4 mở trên task gốc lo5 #54 máy P4."
+lo5,s02f33,p22,Cyclist,2,P4,Y,E6,nang,,N,pp_id 717. Box ma: không có vật thật.
+lo5,s04f13,p3,Car,2,P4,Y,,,,N,pp_id 508. Box đúng.
+lo5,s04f13,p16,Car,2,P4,Y,E6,nang,,N,pp_id 408. Box ma: không có vật thật.
+lo4,s02f27,p5,Car,2,P3,Y,E3,chinh,L-SIZE,Y,"pp_id 8. Dài 3,54 m, dưới ngưỡng 3,8 m của Bảng 4.3. Không thấy điểm tràn ra cạnh sau, trái, phải hay nóc; cạnh trước không rõ; đáy sát đất. Lỗi lẻ, chưa sửa."
+lo4,s03f52,p28,Car,2,P3,Y,E3,chinh,L-SIZE,Y,"pp_id 989. Điểm tràn ra cả 4 cạnh, box nhỏ hơn vật. Cần lưu ý có thể lẫn điểm ngoại cảnh. Còn lỗi E2 ở dòng kế (cùng box). Sau sửa (scale giữ nguyên đáy): kích thước đã xác minh đạt ở vòng 3; lỗi E2 đáy lún 35 cm ở dòng kế chưa được sửa (fixed = N), nên p28 chưa khắc phục hoàn toàn."
+lo4,s03f52,p28,Car,2,P3,N,E2,chinh,,N,pp_id 989. Lỗi thứ hai của cùng box p28: đáy lún khoảng 35 cm so với mặt đất. Không tính thêm lượt.
+lo4,s02f06,p31,Car,2,P3,Y,E3,chinh,L-SIZE,Y,"pp_id 394. Điểm tràn ra cả 4 cạnh, đáy sát mặt đất. Bằng chứng ở cạnh sau chỉ có 1 điểm."
+lo4,s04f07,p14,Cyclist,2,P3,Y,,,,N,pp_id 37. Đối chứng Cyclist: không bị co kích thước. Nghi box ma E6 (đám điểm và camera giống hàng rào) nhưng chưa xác nhận vì chưa kiểm chứng calibration.
+lo6,s04f47,p6,Car,3,P2,Y,OK,,,Y,"pp_id 48. Vòng 3 xem trên bản đã sửa lo6_fixed.json (dz −0,44): đạt, đáy sát mặt đường, khe hở dưới 0,3 m."
+lo6,s01f43,p7,Cyclist,3,P2,Y,OK,,,Y,"pp_id 620. Vòng 3 xem trên bản đã sửa lo6_fixed.json (dz −0,44): đạt, đáy sát mặt đường, khe hở dưới 0,3 m."
+lo3,s03f45,p13,Car,2,P3,Y,,,,N,"pp_id 874. Chưa xác định, nghi E6 (box ma) ở hàng cây hoặc bụi rậm."
+lo3,s03f45,p15,Car,2,P3,Y,,,,N,pp_id 594. Box đúng: hướng xe và hướng cuboid cùng chiều.
+lo3,s05f24,p6,Car,2,P3,Y,,,,N,"pp_id 681. Chưa xác định, nghi E6 (box ma) ở hàng rào hoặc bảng biển."
+lo3,s05f24,p18,Car,2,P3,Y,,,,N,"pp_id 432. Chưa xác định, nghi E4 hoặc E6: vị trí box Car trùng nhóm người trên vỉa hè."
+lo6,s01f43,p1,Pedestrian,3,P2,Y,OK,,,Y,"pp_id 578. Lượt dự phòng P2 mở thay P1, xem trên bản đã sửa lo6_fixed.json (dz −0,44). Đo LiDAR: đáy box −1,18 m, điểm thấp nhất trong box −0,99 m, mặt đất quanh khoảng −1,3 đến −1,46 m, nên khe hở khoảng 0,1–0,3 m, không còn hở rõ. Không có điểm sát chân người nên độ tin cậy vừa."
+lo4,s05f09,p17,Car,3,P4,Y,OK,,,Y,pp_id 915. Vòng 3 xem trên bản đã sửa lo4_fixed.json (scale Car giữ nguyên đáy): đạt.
+lo4,s02f27,p9,Car,3,P4,Y,OK,,,Y,pp_id 324. Vòng 3 xem trên bản đã sửa lo4_fixed.json (scale Car giữ nguyên đáy): đạt.
