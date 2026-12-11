@@ -67,3 +67,4 @@ Cách rút box (vòng 2, 4 lượt mỗi lô):
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
 - Thay đổi 11/12 16:10 (P1): lo6 vòng 2 dùng 5 lượt thay vì 4. Box đối chứng Cyclist #4 đổi từ pp_id 739 sang 918 vì 739 có đáy sát mặt đất (+0,01 m, thuộc 10/56 Cyclist không bị nâng), không đại diện cho lô. Box 918 đứng trên mặt cao ~0,3 m (nghi vỉa hè) nên dùng thêm 1 lượt quỹ dự phòng chung cho Cyclist thứ 2, pp_id 864 (s05f41:p4). Kết quả: cả 918 và 864 đều hở ≈ 1/3 chiều cao box, đúng L-Z. Quỹ dự phòng chung còn 3/4; vòng 3 của lo6 vẫn 2 lượt. Tổng đã mở 5/40.
+- Thay đổi 11/12 19:45 (P2): lượt dự phòng mở Pedestrian pp_id 578 (lo6 · s01f43 · p1) do P2 mở thay P1, xem trên bản đã sửa để kiểm đáy box sau khi hạ 0,44 m. Dự phòng chung còn 2/4. Lo6 vòng 3 có 3 lượt: p6 s04f47, p7 s01f43 và p1 s01f43.
