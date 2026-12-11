@@ -1,0 +1,3 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo6,lot,Car,dz,-0.44,P1 mở 3 box Car vòng 2 xác nhận đáy hở ~0.52 m (audit_plan 16:10),128,0.518,0.078,
+lo6,lot,Cyclist,dz,-0.44,P1 mở Cyclist 918/864 vòng 2 cùng hở ~1/3 chiều cao box,59,0.555,0.115,
