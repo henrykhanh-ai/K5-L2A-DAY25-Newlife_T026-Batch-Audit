@@ -2,3 +2,4 @@ lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
 lo6,lot,Car,dz,-0.44,P1 mở 3 box Car vòng 2 xác nhận đáy hở ~0.52 m (audit_plan 16:10),128,0.518,0.078,"p6 s04f47, p7 s01f43"
 lo6,lot,Cyclist,dz,-0.44,P1 mở Cyclist 918/864 vòng 2 cùng hở ~1/3 chiều cao box,59,0.555,0.115,"p6 s04f47, p7 s01f43"
 lo6,lot,Pedestrian,dz,-0.44,Áp dz chung cả lô theo chốt P1 17:01; lệch còn lại ghi script_note,5,0.873,0.433,"p6 s04f47, p7 s01f43"
+lo4,lot,Car,scale,"l=1.141,w=1.168,h=1.174 (--keep-base)","P1 chot L-SIZE: vong 2 Loan xac nhan 3/3 Car E3 (dai 3,52-3,54 m < 3,8 m); scale theo batch_report, giu nguyen day box",135,0.801,0.914,

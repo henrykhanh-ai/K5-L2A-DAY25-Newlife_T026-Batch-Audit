@@ -350,13 +350,13 @@
                 "class": "Car",
                 "scale_l": 1.095
               },
-              "median_cac_lo_khac": 0.9093,
+              "median_cac_lo_khac": 0.9138,
               "n_lo_khac": 5,
-              "lech_cheo": 0.0043,
+              "lech_cheo": 0.0002,
               "lech_cheo_du": false,
               "suggested_fix_theo_lo_khac": {
                 "class": "Car",
-                "scale_l": 0.995
+                "scale_l": 1.0
               },
               "flag": false
             },
@@ -404,9 +404,9 @@
                 "class": "Car",
                 "scale_h": 1.042
               },
-              "median_cac_lo_khac": 0.9649,
+              "median_cac_lo_khac": 0.965,
               "n_lo_khac": 5,
-              "lech_cheo": 0.0048,
+              "lech_cheo": 0.0049,
               "lech_cheo_du": false,
               "suggested_fix_theo_lo_khac": {
                 "class": "Car",
@@ -433,9 +433,9 @@
                 "scale_w": 1.042,
                 "scale_h": 1.042
               },
-              "median_cac_lo_khac": 0.5312,
+              "median_cac_lo_khac": 0.5481,
               "n_lo_khac": 5,
-              "lech_cheo": -0.0433,
+              "lech_cheo": -0.0264,
               "lech_cheo_du": false,
               "suggested_fix_theo_lo_khac": null,
               "flag": false
@@ -749,13 +749,13 @@
             "class": "Car",
             "scale_l": 1.008
           },
-          "median_cac_lo_khac": 0.9093,
+          "median_cac_lo_khac": 0.9136,
           "n_lo_khac": 5,
-          "lech_cheo": 0.0831,
+          "lech_cheo": 0.0788,
           "lech_cheo_du": false,
           "suggested_fix_theo_lo_khac": {
             "class": "Car",
-            "scale_l": 0.916
+            "scale_l": 0.921
           },
           "flag": false
         },
@@ -776,13 +776,13 @@
             "class": "Car",
             "scale_w": 0.985
           },
-          "median_cac_lo_khac": 0.96,
+          "median_cac_lo_khac": 0.9644,
           "n_lo_khac": 5,
-          "lech_cheo": 0.0548,
+          "lech_cheo": 0.0504,
           "lech_cheo_du": false,
           "suggested_fix_theo_lo_khac": {
             "class": "Car",
-            "scale_w": 0.946
+            "scale_w": 0.95
           },
           "flag": false
         },
@@ -803,9 +803,9 @@
             "class": "Car",
             "scale_h": 0.994
           },
-          "median_cac_lo_khac": 0.9647,
+          "median_cac_lo_khac": 0.9649,
           "n_lo_khac": 5,
-          "lech_cheo": 0.0411,
+          "lech_cheo": 0.0409,
           "lech_cheo_du": false,
           "suggested_fix_theo_lo_khac": {
             "class": "Car",
@@ -1870,9 +1870,9 @@
               "class": "Car",
               "scale_l": 1.1
             },
-            "median_cac_lo_khac": 0.9136,
+            "median_cac_lo_khac": 0.9138,
             "n_lo_khac": 5,
-            "lech_cheo": 0.0043,
+            "lech_cheo": 0.0045,
             "lech_cheo_du": false,
             "suggested_fix_theo_lo_khac": {
               "class": "Car",
@@ -1897,13 +1897,13 @@
               "class": "Car",
               "scale_w": 1.036
             },
-            "median_cac_lo_khac": 0.96,
+            "median_cac_lo_khac": 0.9644,
             "n_lo_khac": 5,
-            "lech_cheo": 0.0048,
+            "lech_cheo": 0.0004,
             "lech_cheo_du": false,
             "suggested_fix_theo_lo_khac": {
               "class": "Car",
-              "scale_w": 0.995
+              "scale_w": 1.0
             },
             "flag": false
           },
@@ -1924,9 +1924,9 @@
               "class": "Car",
               "scale_h": 1.037
             },
-            "median_cac_lo_khac": 0.9649,
+            "median_cac_lo_khac": 0.965,
             "n_lo_khac": 5,
-            "lech_cheo": 0.0002,
+            "lech_cheo": 0.0003,
             "lech_cheo_du": false,
             "suggested_fix_theo_lo_khac": {
               "class": "Car",
@@ -1953,9 +1953,9 @@
               "scale_w": 1.036,
               "scale_h": 1.037
             },
-            "median_cac_lo_khac": 0.5312,
+            "median_cac_lo_khac": 0.5481,
             "n_lo_khac": 5,
-            "lech_cheo": -0.0775,
+            "lech_cheo": -0.0606,
             "lech_cheo_du": false,
             "suggested_fix_theo_lo_khac": null,
             "flag": false
@@ -2240,383 +2240,626 @@
   },
   {
     "lot": "lo4",
-    "flag": true,
-    "type": "L-SIZE",
+    "flag": false,
+    "type": "L-NONE",
     "evidence": {
-      "typical_car": [
-        4.42,
-        1.8,
-        1.55
-      ],
-      "ty_le_trong_bang_car": 0.0,
-      "typical_cyclist": [
-        2.55,
-        1.0,
-        1.7
-      ],
-      "ty_le_trong_bang_cyclist": 0.967,
-      "typical_pedestrian": [
-        0.6,
-        0.6,
-        1.425
-      ],
-      "ty_le_trong_bang_pedestrian": 0.6,
-      "checks": [
-        {
-          "metric": "size_l_car",
-          "class": "Car",
-          "n": 135,
-          "median": 0.8009,
-          "iqr": 0.1047,
-          "expected": 1.0,
-          "mode": "abs",
-          "nguong": 0.1,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.1,
-          "vuot_nguong": true,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Car",
-            "scale_l": 1.249
-          },
-          "median_cac_lo_khac": 0.9136,
-          "n_lo_khac": 5,
-          "lech_cheo": 0.1127,
-          "lech_cheo_du": true,
-          "suggested_fix_theo_lo_khac": {
-            "class": "Car",
-            "scale_l": 1.141
-          },
-          "flag": true
-        },
-        {
-          "metric": "size_w_car",
-          "class": "Car",
-          "n": 135,
-          "median": 0.8257,
-          "iqr": 0.0594,
-          "expected": 1.0,
-          "mode": "abs",
-          "nguong": 0.1,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.1,
-          "vuot_nguong": true,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Car",
-            "scale_w": 1.211
-          },
-          "median_cac_lo_khac": 0.9648,
-          "n_lo_khac": 5,
-          "lech_cheo": 0.1391,
-          "lech_cheo_du": true,
-          "suggested_fix_theo_lo_khac": {
-            "class": "Car",
-            "scale_w": 1.168
-          },
-          "flag": true
-        },
-        {
-          "metric": "size_h_car",
-          "class": "Car",
-          "n": 135,
-          "median": 0.822,
-          "iqr": 0.0455,
-          "expected": 1.0,
-          "mode": "abs",
-          "nguong": 0.1,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.1,
-          "vuot_nguong": true,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Car",
-            "scale_h": 1.217
-          },
-          "median_cac_lo_khac": 0.9649,
-          "n_lo_khac": 5,
-          "lech_cheo": 0.1429,
-          "lech_cheo_du": true,
-          "suggested_fix_theo_lo_khac": {
-            "class": "Car",
-            "scale_h": 1.174
-          },
-          "flag": true
-        },
-        {
-          "metric": "inside_4_3_car",
-          "class": "Car",
-          "n": 135,
-          "median": 0.0,
-          "iqr": 0.1047,
-          "expected": 1.0,
-          "mode": "below",
-          "nguong": 0.6,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.2,
-          "vuot_nguong": true,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Car",
-            "scale_l": 1.249,
-            "scale_w": 1.211,
-            "scale_h": 1.217
-          },
-          "median_cac_lo_khac": 0.5745,
-          "n_lo_khac": 5,
-          "lech_cheo": 0.5745,
-          "lech_cheo_du": true,
-          "suggested_fix_theo_lo_khac": null,
-          "flag": true
-        },
-        {
-          "metric": "size_l_cyclist",
-          "class": "Cyclist",
-          "n": 30,
-          "median": 0.7456,
-          "iqr": 0.072,
-          "expected": 1.0,
-          "mode": "abs",
-          "nguong": 0.1,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.1,
-          "vuot_nguong": true,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Cyclist",
-            "scale_l": 1.341
-          },
-          "median_cac_lo_khac": 0.7403,
-          "n_lo_khac": 5,
-          "lech_cheo": 0.0053,
-          "lech_cheo_du": false,
-          "suggested_fix_theo_lo_khac": {
-            "class": "Cyclist",
-            "scale_l": 0.993
-          },
-          "flag": false
-        },
-        {
-          "metric": "size_w_cyclist",
-          "class": "Cyclist",
-          "n": 30,
-          "median": 0.6845,
-          "iqr": 0.0891,
-          "expected": 1.0,
-          "mode": "abs",
-          "nguong": 0.1,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.1,
-          "vuot_nguong": true,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Cyclist",
-            "scale_w": 1.461
-          },
-          "median_cac_lo_khac": 0.6978,
-          "n_lo_khac": 5,
-          "lech_cheo": 0.0133,
-          "lech_cheo_du": false,
-          "suggested_fix_theo_lo_khac": {
-            "class": "Cyclist",
-            "scale_w": 1.019
-          },
-          "flag": false
-        },
-        {
-          "metric": "size_h_cyclist",
-          "class": "Cyclist",
-          "n": 30,
-          "median": 1.0405,
-          "iqr": 0.0381,
-          "expected": 1.0,
-          "mode": "abs",
-          "nguong": 0.1,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.1,
-          "vuot_nguong": false,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Cyclist",
-            "scale_h": 0.961
-          },
-          "median_cac_lo_khac": 1.0287,
-          "n_lo_khac": 5,
-          "lech_cheo": 0.0118,
-          "lech_cheo_du": false,
-          "suggested_fix_theo_lo_khac": {
-            "class": "Cyclist",
-            "scale_h": 0.989
-          },
-          "flag": false
-        },
-        {
-          "metric": "inside_4_3_cyclist",
-          "class": "Cyclist",
-          "n": 30,
-          "median": 0.9667,
-          "iqr": 0.0891,
-          "expected": 1.0,
-          "mode": "below",
-          "nguong": 0.6,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.2,
-          "vuot_nguong": false,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Cyclist",
-            "scale_l": 1.341,
-            "scale_w": 1.461,
-            "scale_h": 0.961
-          },
-          "median_cac_lo_khac": 0.9388,
-          "n_lo_khac": 5,
-          "lech_cheo": -0.0279,
-          "lech_cheo_du": false,
-          "suggested_fix_theo_lo_khac": null,
-          "flag": false
-        },
-        {
-          "metric": "size_l_pedestrian",
-          "class": "Pedestrian",
-          "n": 5,
-          "median": 1.4013,
-          "iqr": 0.2432,
-          "expected": 1.0,
-          "mode": "abs",
-          "nguong": 0.1,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.1,
-          "vuot_nguong": true,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Pedestrian",
-            "scale_l": 0.714
-          },
-          "median_cac_lo_khac": 1.465,
-          "n_lo_khac": 5,
-          "lech_cheo": 0.0637,
-          "lech_cheo_du": false,
-          "suggested_fix_theo_lo_khac": {
-            "class": "Pedestrian",
-            "scale_l": 1.045
-          },
-          "flag": false
-        },
-        {
-          "metric": "size_w_pedestrian",
-          "class": "Pedestrian",
-          "n": 5,
-          "median": 1.2623,
-          "iqr": 0.0832,
-          "expected": 1.0,
-          "mode": "abs",
-          "nguong": 0.1,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.1,
-          "vuot_nguong": true,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Pedestrian",
-            "scale_w": 0.792
-          },
-          "median_cac_lo_khac": 1.287,
-          "n_lo_khac": 5,
-          "lech_cheo": 0.0247,
-          "lech_cheo_du": false,
-          "suggested_fix_theo_lo_khac": {
-            "class": "Pedestrian",
-            "scale_w": 1.02
-          },
-          "flag": false
-        },
-        {
-          "metric": "size_h_pedestrian",
-          "class": "Pedestrian",
-          "n": 5,
-          "median": 1.2234,
-          "iqr": 0.0364,
-          "expected": 1.0,
-          "mode": "abs",
-          "nguong": 0.1,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.1,
-          "vuot_nguong": true,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Pedestrian",
-            "scale_h": 0.817
-          },
-          "median_cac_lo_khac": 1.2098,
-          "n_lo_khac": 5,
-          "lech_cheo": 0.0136,
-          "lech_cheo_du": false,
-          "suggested_fix_theo_lo_khac": {
-            "class": "Pedestrian",
-            "scale_h": 0.989
-          },
-          "flag": false
-        },
-        {
-          "metric": "inside_4_3_pedestrian",
-          "class": "Pedestrian",
-          "n": 5,
-          "median": 0.6,
-          "iqr": 0.2432,
-          "expected": 1.0,
-          "mode": "below",
-          "nguong": 0.6,
-          "nguong_iqr": 0.25,
-          "nguong_cheo": 0.2,
-          "vuot_nguong": false,
-          "trai_nho": true,
-          "suggested_fix": {
-            "class": "Pedestrian",
-            "scale_l": 0.714,
-            "scale_w": 0.792,
-            "scale_h": 0.817
-          },
-          "median_cac_lo_khac": 0.6667,
-          "n_lo_khac": 5,
-          "lech_cheo": 0.0667,
-          "lech_cheo_du": false,
-          "suggested_fix_theo_lo_khac": null,
-          "flag": false
-        }
-      ],
-      "suggested_fix": [
-        {
-          "class": "Car",
-          "scale_l": 1.249
-        },
-        {
-          "class": "Car",
-          "scale_w": 1.211
-        },
-        {
-          "class": "Car",
-          "scale_h": 1.217
-        },
-        {
-          "class": "Car",
-          "scale_l": 1.249,
-          "scale_w": 1.211,
-          "scale_h": 1.217
-        }
-      ],
       "n_box": 170,
       "ti_le_E": {
-        "E2": 0.306,
-        "E3": 0.288,
-        "E6": 0.053
+        "E2": 0.318,
+        "E3": 0.012,
+        "E6": 0.018
       },
-      "cac_rule_khac": {
+      "checks": {
+        "batch_rule_z": [
+          {
+            "metric": "dz_car",
+            "class": "Car",
+            "n": 127,
+            "median": 0.0922,
+            "iqr": 0.2859,
+            "expected": 0.0,
+            "mode": "abs",
+            "nguong": 0.25,
+            "nguong_iqr": 0.4,
+            "nguong_cheo": 0.25,
+            "vuot_nguong": false,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Car",
+              "dz": -0.092
+            },
+            "median_cac_lo_khac": 0.0778,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0144,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Car",
+              "dz": -0.014
+            },
+            "flag": false
+          },
+          {
+            "metric": "dz_cyclist",
+            "class": "Cyclist",
+            "n": 30,
+            "median": 0.2125,
+            "iqr": 0.5699,
+            "expected": 0.0,
+            "mode": "abs",
+            "nguong": 0.25,
+            "nguong_iqr": 0.4,
+            "nguong_cheo": 0.25,
+            "vuot_nguong": false,
+            "trai_nho": false,
+            "suggested_fix": {
+              "class": "Cyclist",
+              "dz": -0.213
+            },
+            "median_cac_lo_khac": 0.1147,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0978,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Cyclist",
+              "dz": -0.098
+            },
+            "flag": false
+          },
+          {
+            "metric": "dz_pedestrian",
+            "class": "Pedestrian",
+            "n": 5,
+            "median": 0.0193,
+            "iqr": 0.2575,
+            "expected": 0.0,
+            "mode": "abs",
+            "nguong": 0.25,
+            "nguong_iqr": 0.4,
+            "nguong_cheo": 0.25,
+            "vuot_nguong": false,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Pedestrian",
+              "dz": -0.019
+            },
+            "median_cac_lo_khac": 0.1686,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.1493,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Pedestrian",
+              "dz": 0.149
+            },
+            "flag": false
+          }
+        ],
+        "batch_rule_size": [
+          {
+            "metric": "size_l_car",
+            "class": "Car",
+            "n": 135,
+            "median": 0.9138,
+            "iqr": 0.1195,
+            "expected": 1.0,
+            "mode": "abs",
+            "nguong": 0.1,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.1,
+            "vuot_nguong": false,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Car",
+              "scale_l": 1.094
+            },
+            "median_cac_lo_khac": 0.9136,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0002,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Car",
+              "scale_l": 1.0
+            },
+            "flag": false
+          },
+          {
+            "metric": "size_w_car",
+            "class": "Car",
+            "n": 135,
+            "median": 0.9644,
+            "iqr": 0.0694,
+            "expected": 1.0,
+            "mode": "abs",
+            "nguong": 0.1,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.1,
+            "vuot_nguong": false,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Car",
+              "scale_w": 1.037
+            },
+            "median_cac_lo_khac": 0.9648,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0004,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Car",
+              "scale_w": 1.0
+            },
+            "flag": false
+          },
+          {
+            "metric": "size_h_car",
+            "class": "Car",
+            "n": 135,
+            "median": 0.965,
+            "iqr": 0.0534,
+            "expected": 1.0,
+            "mode": "abs",
+            "nguong": 0.1,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.1,
+            "vuot_nguong": false,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Car",
+              "scale_h": 1.036
+            },
+            "median_cac_lo_khac": 0.9649,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0001,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Car",
+              "scale_h": 1.0
+            },
+            "flag": false
+          },
+          {
+            "metric": "inside_4_3_car",
+            "class": "Car",
+            "n": 135,
+            "median": 0.5481,
+            "iqr": 0.1195,
+            "expected": 1.0,
+            "mode": "below",
+            "nguong": 0.6,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.2,
+            "vuot_nguong": true,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Car",
+              "scale_l": 1.094,
+              "scale_w": 1.037,
+              "scale_h": 1.036
+            },
+            "median_cac_lo_khac": 0.5745,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0264,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": null,
+            "flag": false
+          },
+          {
+            "metric": "size_l_cyclist",
+            "class": "Cyclist",
+            "n": 30,
+            "median": 0.7456,
+            "iqr": 0.072,
+            "expected": 1.0,
+            "mode": "abs",
+            "nguong": 0.1,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.1,
+            "vuot_nguong": true,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Cyclist",
+              "scale_l": 1.341
+            },
+            "median_cac_lo_khac": 0.7403,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0053,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Cyclist",
+              "scale_l": 0.993
+            },
+            "flag": false
+          },
+          {
+            "metric": "size_w_cyclist",
+            "class": "Cyclist",
+            "n": 30,
+            "median": 0.6845,
+            "iqr": 0.0891,
+            "expected": 1.0,
+            "mode": "abs",
+            "nguong": 0.1,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.1,
+            "vuot_nguong": true,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Cyclist",
+              "scale_w": 1.461
+            },
+            "median_cac_lo_khac": 0.6978,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0133,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Cyclist",
+              "scale_w": 1.019
+            },
+            "flag": false
+          },
+          {
+            "metric": "size_h_cyclist",
+            "class": "Cyclist",
+            "n": 30,
+            "median": 1.0405,
+            "iqr": 0.0381,
+            "expected": 1.0,
+            "mode": "abs",
+            "nguong": 0.1,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.1,
+            "vuot_nguong": false,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Cyclist",
+              "scale_h": 0.961
+            },
+            "median_cac_lo_khac": 1.0287,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0118,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Cyclist",
+              "scale_h": 0.989
+            },
+            "flag": false
+          },
+          {
+            "metric": "inside_4_3_cyclist",
+            "class": "Cyclist",
+            "n": 30,
+            "median": 0.9667,
+            "iqr": 0.0891,
+            "expected": 1.0,
+            "mode": "below",
+            "nguong": 0.6,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.2,
+            "vuot_nguong": false,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Cyclist",
+              "scale_l": 1.341,
+              "scale_w": 1.461,
+              "scale_h": 0.961
+            },
+            "median_cac_lo_khac": 0.9388,
+            "n_lo_khac": 5,
+            "lech_cheo": -0.0279,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": null,
+            "flag": false
+          },
+          {
+            "metric": "size_l_pedestrian",
+            "class": "Pedestrian",
+            "n": 5,
+            "median": 1.4013,
+            "iqr": 0.2432,
+            "expected": 1.0,
+            "mode": "abs",
+            "nguong": 0.1,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.1,
+            "vuot_nguong": true,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Pedestrian",
+              "scale_l": 0.714
+            },
+            "median_cac_lo_khac": 1.465,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0637,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Pedestrian",
+              "scale_l": 1.045
+            },
+            "flag": false
+          },
+          {
+            "metric": "size_w_pedestrian",
+            "class": "Pedestrian",
+            "n": 5,
+            "median": 1.2623,
+            "iqr": 0.0832,
+            "expected": 1.0,
+            "mode": "abs",
+            "nguong": 0.1,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.1,
+            "vuot_nguong": true,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Pedestrian",
+              "scale_w": 0.792
+            },
+            "median_cac_lo_khac": 1.287,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0247,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Pedestrian",
+              "scale_w": 1.02
+            },
+            "flag": false
+          },
+          {
+            "metric": "size_h_pedestrian",
+            "class": "Pedestrian",
+            "n": 5,
+            "median": 1.2234,
+            "iqr": 0.0364,
+            "expected": 1.0,
+            "mode": "abs",
+            "nguong": 0.1,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.1,
+            "vuot_nguong": true,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Pedestrian",
+              "scale_h": 0.817
+            },
+            "median_cac_lo_khac": 1.2098,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0136,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Pedestrian",
+              "scale_h": 0.989
+            },
+            "flag": false
+          },
+          {
+            "metric": "inside_4_3_pedestrian",
+            "class": "Pedestrian",
+            "n": 5,
+            "median": 0.6,
+            "iqr": 0.2432,
+            "expected": 1.0,
+            "mode": "below",
+            "nguong": 0.6,
+            "nguong_iqr": 0.25,
+            "nguong_cheo": 0.2,
+            "vuot_nguong": false,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Pedestrian",
+              "scale_l": 0.714,
+              "scale_w": 0.792,
+              "scale_h": 0.817
+            },
+            "median_cac_lo_khac": 0.6667,
+            "n_lo_khac": 5,
+            "lech_cheo": 0.0667,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": null,
+            "flag": false
+          }
+        ],
+        "batch_rule_xy": [
+          {
+            "metric": "xy_car",
+            "class": "Car",
+            "n": 129,
+            "median": 0.1092,
+            "iqr": 1.5458,
+            "expected": 0.0,
+            "mode": "above",
+            "nguong": 0.3,
+            "nguong_iqr": 0.5,
+            "nguong_cheo": 0.3,
+            "vuot_nguong": false,
+            "trai_nho": false,
+            "suggested_fix": {
+              "class": "Car",
+              "dx": -0.011,
+              "dy": -0.109
+            },
+            "vector": [
+              -0.0111,
+              -0.1087
+            ],
+            "dich_tiep_tuyen": [
+              0.0925,
+              -0.0196
+            ],
+            "median_cac_lo_khac": [
+              -0.2863,
+              -0.0143
+            ],
+            "n_lo_khac": 5,
+            "lech_cheo": 0.2909,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Car",
+              "dx": 0.275,
+              "dy": -0.094
+            },
+            "flag": false
+          },
+          {
+            "metric": "xy_cyclist",
+            "class": "Cyclist",
+            "n": 30,
+            "median": 0.1509,
+            "iqr": 0.2937,
+            "expected": 0.0,
+            "mode": "above",
+            "nguong": 0.3,
+            "nguong_iqr": 0.5,
+            "nguong_cheo": 0.3,
+            "vuot_nguong": false,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Cyclist",
+              "dx": 0.131,
+              "dy": 0.076
+            },
+            "vector": [
+              0.1305,
+              0.0756
+            ],
+            "dich_tiep_tuyen": [
+              0.0195,
+              -0.0539
+            ],
+            "median_cac_lo_khac": [
+              0.0147,
+              0.0253
+            ],
+            "n_lo_khac": 5,
+            "lech_cheo": 0.1263,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Cyclist",
+              "dx": 0.116,
+              "dy": 0.05
+            },
+            "flag": false
+          }
+        ],
+        "batch_rule_yaw": [
+          {
+            "metric": "yaw_pca_car",
+            "class": "Car",
+            "n": 120,
+            "median": -0.8992,
+            "iqr": 22.9218,
+            "expected": 0.0,
+            "mode": "abs",
+            "nguong": 15.0,
+            "nguong_iqr": 20.0,
+            "nguong_cheo": 15.0,
+            "vuot_nguong": false,
+            "trai_nho": false,
+            "suggested_fix": {
+              "class": "Car",
+              "dyaw": 0.0157,
+              "dyaw_deg": 0.9
+            },
+            "chu_ky": 180.0,
+            "median_cac_lo_khac": 1.546,
+            "n_lo_khac": 5,
+            "lech_cheo": 2.4452,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Car",
+              "dyaw": 0.0427,
+              "dyaw_deg": 2.4
+            },
+            "flag": false
+          },
+          {
+            "metric": "yaw_pca_cyclist",
+            "class": "Cyclist",
+            "n": 28,
+            "median": -2.7904,
+            "iqr": 25.0731,
+            "expected": 0.0,
+            "mode": "abs",
+            "nguong": 15.0,
+            "nguong_iqr": 20.0,
+            "nguong_cheo": 15.0,
+            "vuot_nguong": false,
+            "trai_nho": false,
+            "suggested_fix": {
+              "class": "Cyclist",
+              "dyaw": 0.0487,
+              "dyaw_deg": 2.8
+            },
+            "chu_ky": 180.0,
+            "median_cac_lo_khac": 0.5837,
+            "n_lo_khac": 5,
+            "lech_cheo": 3.3741,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": {
+              "class": "Cyclist",
+              "dyaw": 0.0589,
+              "dyaw_deg": 3.4
+            },
+            "flag": false
+          },
+          {
+            "metric": "flip_cyclist_vs_car",
+            "class": "Cyclist",
+            "n": 15,
+            "median": 0.2,
+            "iqr": null,
+            "expected": 0.0,
+            "mode": "above",
+            "nguong": 0.5,
+            "nguong_iqr": null,
+            "nguong_cheo": 0.3,
+            "vuot_nguong": false,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Cyclist",
+              "dyaw": 3.1416,
+              "dyaw_deg": 180.0,
+              "pham_vi": "chỉ các box ngược hướng (--only), mở box xác nhận trước"
+            },
+            "median_cac_lo_khac": 0.3137,
+            "n_lo_khac": 4,
+            "lech_cheo": -0.1137,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": null,
+            "flag": false
+          },
+          {
+            "metric": "flip_car_vs_cars",
+            "class": "Car",
+            "n": 51,
+            "median": 0.1176,
+            "iqr": null,
+            "expected": 0.0,
+            "mode": "above",
+            "nguong": 0.5,
+            "nguong_iqr": null,
+            "nguong_cheo": 0.3,
+            "vuot_nguong": false,
+            "trai_nho": true,
+            "suggested_fix": {
+              "class": "Car",
+              "dyaw": 3.1416,
+              "dyaw_deg": 180.0,
+              "pham_vi": "chỉ các box ngược hướng (--only), mở box xác nhận trước"
+            },
+            "median_cac_lo_khac": 0.1688,
+            "n_lo_khac": 5,
+            "lech_cheo": -0.0512,
+            "lech_cheo_du": false,
+            "suggested_fix_theo_lo_khac": null,
+            "flag": false
+          }
+        ]
+      },
+      "rules": {
         "batch_rule_z": {
           "median_base_car": -1.699,
           "n_car": 135,
           "ref_car": -1.74,
           "lech_ref_car": 0.041,
-          "n_co_mat_dat_car": 128,
+          "n_co_mat_dat_car": 127,
           "median_base_cyclist": -1.139,
           "n_cyclist": 30,
           "ref_cyclist": -1.56,
@@ -2626,183 +2869,38 @@
           "n_pedestrian": 5,
           "ref_pedestrian": -1.46,
           "lech_ref_pedestrian": -0.107,
-          "n_co_mat_dat_pedestrian": 5,
-          "checks": [
-            {
-              "metric": "dz_car",
-              "class": "Car",
-              "n": 128,
-              "median": 0.0912,
-              "iqr": 0.2803,
-              "expected": 0.0,
-              "mode": "abs",
-              "nguong": 0.25,
-              "nguong_iqr": 0.4,
-              "nguong_cheo": 0.25,
-              "vuot_nguong": false,
-              "trai_nho": true,
-              "suggested_fix": {
-                "class": "Car",
-                "dz": -0.091
-              },
-              "median_cac_lo_khac": 0.0778,
-              "n_lo_khac": 5,
-              "lech_cheo": 0.0134,
-              "lech_cheo_du": false,
-              "suggested_fix_theo_lo_khac": {
-                "class": "Car",
-                "dz": -0.013
-              },
-              "flag": false
-            },
-            {
-              "metric": "dz_cyclist",
-              "class": "Cyclist",
-              "n": 30,
-              "median": 0.2125,
-              "iqr": 0.5699,
-              "expected": 0.0,
-              "mode": "abs",
-              "nguong": 0.25,
-              "nguong_iqr": 0.4,
-              "nguong_cheo": 0.25,
-              "vuot_nguong": false,
-              "trai_nho": false,
-              "suggested_fix": {
-                "class": "Cyclist",
-                "dz": -0.213
-              },
-              "median_cac_lo_khac": 0.1147,
-              "n_lo_khac": 5,
-              "lech_cheo": 0.0978,
-              "lech_cheo_du": false,
-              "suggested_fix_theo_lo_khac": {
-                "class": "Cyclist",
-                "dz": -0.098
-              },
-              "flag": false
-            },
-            {
-              "metric": "dz_pedestrian",
-              "class": "Pedestrian",
-              "n": 5,
-              "median": 0.0193,
-              "iqr": 0.2575,
-              "expected": 0.0,
-              "mode": "abs",
-              "nguong": 0.25,
-              "nguong_iqr": 0.4,
-              "nguong_cheo": 0.25,
-              "vuot_nguong": false,
-              "trai_nho": true,
-              "suggested_fix": {
-                "class": "Pedestrian",
-                "dz": -0.019
-              },
-              "median_cac_lo_khac": 0.1686,
-              "n_lo_khac": 5,
-              "lech_cheo": 0.1493,
-              "lech_cheo_du": false,
-              "suggested_fix_theo_lo_khac": {
-                "class": "Pedestrian",
-                "dz": 0.149
-              },
-              "flag": false
-            }
-          ]
+          "n_co_mat_dat_pedestrian": 5
+        },
+        "batch_rule_size": {
+          "typical_car": [
+            4.42,
+            1.8,
+            1.55
+          ],
+          "ty_le_trong_bang_car": 0.548,
+          "typical_cyclist": [
+            2.55,
+            1.0,
+            1.7
+          ],
+          "ty_le_trong_bang_cyclist": 0.967,
+          "typical_pedestrian": [
+            0.6,
+            0.6,
+            1.425
+          ],
+          "ty_le_trong_bang_pedestrian": 0.6
         },
         "batch_rule_xy": {
           "n_du_diem_car": 129,
-          "iqr_dx_car": 1.521,
-          "iqr_dy_car": 0.607,
+          "iqr_dx_car": 1.546,
+          "iqr_dy_car": 0.619,
           "n_du_diem_cyclist": 30,
           "iqr_dx_cyclist": 0.294,
-          "iqr_dy_cyclist": 0.211,
-          "checks": [
-            {
-              "metric": "xy_car",
-              "class": "Car",
-              "n": 129,
-              "median": 0.1059,
-              "iqr": 1.521,
-              "expected": 0.0,
-              "mode": "above",
-              "nguong": 0.3,
-              "nguong_iqr": 0.5,
-              "nguong_cheo": 0.3,
-              "vuot_nguong": false,
-              "trai_nho": false,
-              "suggested_fix": {
-                "class": "Car",
-                "dx": -0.032,
-                "dy": -0.101
-              },
-              "vector": [
-                -0.0325,
-                -0.1007
-              ],
-              "dich_tiep_tuyen": [
-                0.0833,
-                -0.0019
-              ],
-              "median_cac_lo_khac": [
-                -0.2863,
-                -0.0143
-              ],
-              "n_lo_khac": 5,
-              "lech_cheo": 0.2681,
-              "lech_cheo_du": false,
-              "suggested_fix_theo_lo_khac": {
-                "class": "Car",
-                "dx": 0.254,
-                "dy": -0.086
-              },
-              "flag": false
-            },
-            {
-              "metric": "xy_cyclist",
-              "class": "Cyclist",
-              "n": 30,
-              "median": 0.1509,
-              "iqr": 0.2937,
-              "expected": 0.0,
-              "mode": "above",
-              "nguong": 0.3,
-              "nguong_iqr": 0.5,
-              "nguong_cheo": 0.3,
-              "vuot_nguong": false,
-              "trai_nho": true,
-              "suggested_fix": {
-                "class": "Cyclist",
-                "dx": 0.131,
-                "dy": 0.076
-              },
-              "vector": [
-                0.1305,
-                0.0756
-              ],
-              "dich_tiep_tuyen": [
-                0.0195,
-                -0.0539
-              ],
-              "median_cac_lo_khac": [
-                0.0147,
-                0.0253
-              ],
-              "n_lo_khac": 5,
-              "lech_cheo": 0.1263,
-              "lech_cheo_du": false,
-              "suggested_fix_theo_lo_khac": {
-                "class": "Cyclist",
-                "dx": 0.116,
-                "dy": 0.05
-              },
-              "flag": false
-            }
-          ]
+          "iqr_dy_cyclist": 0.211
         },
         "batch_rule_yaw": {
-          "n_pca_car": 118,
+          "n_pca_car": 120,
           "n_pca_cyclist": 28,
           "n_flip_cyclist_vs_car": 15,
           "box_flip_cyclist_vs_car": [
@@ -2819,125 +2917,10 @@
             "s03f52:p21",
             "s05f09:p22"
           ],
-          "chua_kiem": "Lật 180° cả lô: PCA chỉ biết trục (mod 180°) và (b), (c) so hướng giữa các box, nên lô lật toàn bộ vẫn ra L-NONE. Ngược 180° bắt buộc xác nhận bằng camera.",
-          "checks": [
-            {
-              "metric": "yaw_pca_car",
-              "class": "Car",
-              "n": 118,
-              "median": -1.5126,
-              "iqr": 23.5487,
-              "expected": 0.0,
-              "mode": "abs",
-              "nguong": 15.0,
-              "nguong_iqr": 20.0,
-              "nguong_cheo": 15.0,
-              "vuot_nguong": false,
-              "trai_nho": false,
-              "suggested_fix": {
-                "class": "Car",
-                "dyaw": 0.0264,
-                "dyaw_deg": 1.5
-              },
-              "chu_ky": 180.0,
-              "median_cac_lo_khac": 1.546,
-              "n_lo_khac": 5,
-              "lech_cheo": 3.0586,
-              "lech_cheo_du": false,
-              "suggested_fix_theo_lo_khac": {
-                "class": "Car",
-                "dyaw": 0.0534,
-                "dyaw_deg": 3.1
-              },
-              "flag": false
-            },
-            {
-              "metric": "yaw_pca_cyclist",
-              "class": "Cyclist",
-              "n": 28,
-              "median": -2.7904,
-              "iqr": 25.0731,
-              "expected": 0.0,
-              "mode": "abs",
-              "nguong": 15.0,
-              "nguong_iqr": 20.0,
-              "nguong_cheo": 15.0,
-              "vuot_nguong": false,
-              "trai_nho": false,
-              "suggested_fix": {
-                "class": "Cyclist",
-                "dyaw": 0.0487,
-                "dyaw_deg": 2.8
-              },
-              "chu_ky": 180.0,
-              "median_cac_lo_khac": 0.5837,
-              "n_lo_khac": 5,
-              "lech_cheo": 3.3741,
-              "lech_cheo_du": false,
-              "suggested_fix_theo_lo_khac": {
-                "class": "Cyclist",
-                "dyaw": 0.0589,
-                "dyaw_deg": 3.4
-              },
-              "flag": false
-            },
-            {
-              "metric": "flip_cyclist_vs_car",
-              "class": "Cyclist",
-              "n": 15,
-              "median": 0.2,
-              "iqr": null,
-              "expected": 0.0,
-              "mode": "above",
-              "nguong": 0.5,
-              "nguong_iqr": null,
-              "nguong_cheo": 0.3,
-              "vuot_nguong": false,
-              "trai_nho": true,
-              "suggested_fix": {
-                "class": "Cyclist",
-                "dyaw": 3.1416,
-                "dyaw_deg": 180.0,
-                "pham_vi": "chỉ các box ngược hướng (--only), mở box xác nhận trước"
-              },
-              "median_cac_lo_khac": 0.3137,
-              "n_lo_khac": 4,
-              "lech_cheo": -0.1137,
-              "lech_cheo_du": false,
-              "suggested_fix_theo_lo_khac": null,
-              "flag": false
-            },
-            {
-              "metric": "flip_car_vs_cars",
-              "class": "Car",
-              "n": 51,
-              "median": 0.1176,
-              "iqr": null,
-              "expected": 0.0,
-              "mode": "above",
-              "nguong": 0.5,
-              "nguong_iqr": null,
-              "nguong_cheo": 0.3,
-              "vuot_nguong": false,
-              "trai_nho": true,
-              "suggested_fix": {
-                "class": "Car",
-                "dyaw": 3.1416,
-                "dyaw_deg": 180.0,
-                "pham_vi": "chỉ các box ngược hướng (--only), mở box xác nhận trước"
-              },
-              "median_cac_lo_khac": 0.1688,
-              "n_lo_khac": 5,
-              "lech_cheo": -0.0512,
-              "lech_cheo_du": false,
-              "suggested_fix_theo_lo_khac": null,
-              "flag": false
-            }
-          ]
+          "chua_kiem": "Lật 180° cả lô: PCA chỉ biết trục (mod 180°) và (b), (c) so hướng giữa các box, nên lô lật toàn bộ vẫn ra L-NONE. Ngược 180° bắt buộc xác nhận bằng camera."
         }
       }
-    },
-    "rule": "batch_rule_size"
+    }
   },
   {
     "lot": "lo5",
@@ -3052,13 +3035,13 @@
               "class": "Car",
               "scale_l": 1.074
             },
-            "median_cac_lo_khac": 0.9093,
+            "median_cac_lo_khac": 0.9136,
             "n_lo_khac": 5,
-            "lech_cheo": 0.022,
+            "lech_cheo": 0.0177,
             "lech_cheo_du": false,
             "suggested_fix_theo_lo_khac": {
               "class": "Car",
-              "scale_l": 0.976
+              "scale_l": 0.981
             },
             "flag": false
           },
@@ -3079,13 +3062,13 @@
               "class": "Car",
               "scale_w": 1.034
             },
-            "median_cac_lo_khac": 0.96,
+            "median_cac_lo_khac": 0.9644,
             "n_lo_khac": 5,
-            "lech_cheo": 0.0072,
+            "lech_cheo": 0.0028,
             "lech_cheo_du": false,
             "suggested_fix_theo_lo_khac": {
               "class": "Car",
-              "scale_w": 0.993
+              "scale_w": 0.997
             },
             "flag": false
           },
@@ -3106,13 +3089,13 @@
               "class": "Car",
               "scale_h": 1.031
             },
-            "median_cac_lo_khac": 0.9647,
+            "median_cac_lo_khac": 0.9649,
             "n_lo_khac": 5,
-            "lech_cheo": 0.0054,
+            "lech_cheo": 0.0052,
             "lech_cheo_du": false,
             "suggested_fix_theo_lo_khac": {
               "class": "Car",
-              "scale_h": 0.994
+              "scale_h": 0.995
             },
             "flag": false
           },
@@ -3135,9 +3118,9 @@
               "scale_w": 1.034,
               "scale_h": 1.031
             },
-            "median_cac_lo_khac": 0.5312,
+            "median_cac_lo_khac": 0.5481,
             "n_lo_khac": 5,
-            "lech_cheo": -0.1599,
+            "lech_cheo": -0.143,
             "lech_cheo_du": false,
             "suggested_fix_theo_lo_khac": null,
             "flag": false
@@ -3881,13 +3864,13 @@
                 "class": "Car",
                 "scale_l": 1.107
               },
-              "median_cac_lo_khac": 0.9136,
+              "median_cac_lo_khac": 0.9138,
               "n_lo_khac": 5,
-              "lech_cheo": 0.0103,
+              "lech_cheo": 0.0105,
               "lech_cheo_du": false,
               "suggested_fix_theo_lo_khac": {
                 "class": "Car",
-                "scale_l": 1.011
+                "scale_l": 1.012
               },
               "flag": false
             },
@@ -3935,9 +3918,9 @@
                 "class": "Car",
                 "scale_h": 1.036
               },
-              "median_cac_lo_khac": 0.9647,
+              "median_cac_lo_khac": 0.965,
               "n_lo_khac": 5,
-              "lech_cheo": 0.0002,
+              "lech_cheo": 0.0001,
               "lech_cheo_du": false,
               "suggested_fix_theo_lo_khac": {
                 "class": "Car",
