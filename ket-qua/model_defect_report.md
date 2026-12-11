@@ -1,14 +1,14 @@
 # Báo cáo lỗi model · Nhóm Newlife_T026
 
-<!-- P3, 11/12 ~20:00. Chỉ còn [CHỜ]: vòng 3 lo4 (P4) và đối chiếu audit_log.csv (P2). -->
+<!-- P3, 11/12 ~20:20. CHƯA HOÀN THÀNH. Còn [CHỜ]: (1) P1 kiểm Ped 578 lo6 + gói sau sửa cuối của P4; (2) vòng 3 lo4 (P4); (3) audit_log.csv bản cuối (P2). Cột sau sửa lo6 là số tạm thời, chưa khóa. -->
 
 ## 1. Tóm tắt
 
 Script cảnh báo 4/6 lô (lo6 L-Z, lo4 L-SIZE, lo1 L-XY, lo2 L-SIZE). Nhóm đã mở 27 box (sổ P2: 27/40 lượt). Sau khi mở box, hai lô được xác nhận lỗi cả lô:
-- **lo6 L-Z:** đáy box cả lô bị nâng khoảng 0,44 m. Đã sửa `dz −0,44` cho cả 3 class. Sau sửa, Car và Cyclist hết cờ, vòng 3 đạt 2/2 (1 Car, 1 Cyclist; P1 xác nhận). Pedestrian (5 box) cũng đã sửa nhưng vẫn lệch +0,43 m, nên lô vẫn bị cờ L-Z.
+- **lo6 L-Z:** đáy box cả lô bị nâng khoảng 0,44 m. Đã sửa `dz −0,44` cho cả 3 class. Sau sửa, Car và Cyclist hết cờ, vòng 3 đạt 2/2 (1 Car, 1 Cyclist; P1 xác nhận). Pedestrian (5 box) cũng đã sửa nhưng vẫn lệch +0,433 m, nên lô vẫn bị cờ L-Z. Số sau sửa lo6 là **tạm thời**: P1 đang kiểm box Pedestrian pp_id 578 bằng lượt dự phòng; nếu đáy còn hở, P4 sửa bổ sung Pedestrian và chạy lại báo cáo [CHỜ].
 - **lo4 L-SIZE** (P1 chốt): Car nhỏ đồng loạt cả ba chiều. Đã sửa riêng 135 box Car (scale 1,141 / 1,168 / 1,174, giữ đáy). Script sau sửa: L-NONE, kích thước Car về mức các lô khác, 54,8 % Car nằm trong Bảng 4.3 (trước sửa 0 %). Vòng 3 lo4 chưa có kết quả, nên lô **chưa nghiệm thu**.
 
-Hai cảnh báo còn lại không thành lỗi cả lô: lo2 là cảnh báo nhầm (L-NONE); lo1 không xác nhận L-XY nhưng lô để Hold vì box ma. lo3 và lo5 là L-NONE.
+Hai cảnh báo còn lại không thành lỗi cả lô, và script sau sửa **vẫn báo cờ** ở hai lô này vì không sửa (đúng dự kiến): lo2 script báo L-SIZE nhưng mở box xác nhận cảnh báo nhầm, P1 kết luận L-NONE; lo1 script báo L-XY, không xác nhận, P1 để Hold vì box ma. lo3 và lo5 là L-NONE.
 
 Lỗi model xuyên lô quan trọng nhất là **box ma trên vật đứng yên**: 4 box E6 đã xác nhận ở lo1 và lo5, thêm 4 box nghi vấn ở lo3 và lo4 (chưa tính). Cờ E6 của script không bắt được box nào trong 4 box này. Ngoài ra, model vẽ Car ngắn hơn kích thước chuẩn ở mọi lô.
 
@@ -138,14 +138,14 @@ Vòng 3 (sau sửa) mới có lo6: **2/2 đạt**. Vòng 3 lo4 (2 Car) chưa có
 
 | Lô | Cờ trước | Quyết định (P1) | Đã sửa | Cờ sau | Vòng 3 | Còn lại |
 |---|---|---|---|---|---|---|
-| lo1 | L-XY | Hold, không sửa | không | L-XY (không đổi) | không mở | box ma chưa mở trong lô |
-| lo2 | L-SIZE | L-NONE (cảnh báo nhầm), không sửa | không | L-SIZE (vẫn cờ nhầm) | không mở | E3 p12, E7 p23 lỗi lẻ |
+| lo1 | L-XY | Hold, không sửa | không | L-XY (cờ dự kiến, lô không sửa) | không mở | box ma chưa mở trong lô; E6 ×2, E7 ×1 lỗi lẻ |
+| lo2 | L-SIZE | L-NONE (audit xác nhận cảnh báo nhầm cấp lô), không sửa | không | L-SIZE (cờ nhầm còn nguyên, dự kiến) | không mở | E3 p12, E7 p23 lỗi lẻ đã xác nhận, giữ |
 | lo3 | L-NONE | L-NONE, không sửa | không | L-NONE | không mở | 3 box nghi vấn |
 | lo4 | L-SIZE | L-SIZE, sửa Car `--scale-l 1.141 --scale-w 1.168 --scale-h 1.174 --keep-base` | **có**, `lo4_fixed.json`, 170 → 170 box, chỉ 135 Car | **L-NONE** | [CHỜ P4 kiểm 2 Car] | 45 % Car vẫn ngoài Bảng 4.3; E2 p28 (`--keep-base` không sửa); Cyclist p14 nghi vấn |
 | lo5 | L-NONE | L-NONE, không sửa | không | L-NONE | không mở | E1, 2 E6 lỗi lẻ |
-| lo6 | L-Z | `dz −0,44` Car, Cyclist, Pedestrian | **có**, `lo6_fixed.json`, 192 → 192 box, cả 3 class | **L-Z vẫn còn** (do Pedestrian) | **đạt 2/2** (Car p6 s04f47, Cyclist p7 s01f43; P1 xác nhận); không có box Pedestrian | Pedestrian đã sửa nhưng còn +0,43 m; ≈ 10/56 Cyclist sát đất có thể bị hạ chìm |
+| lo6 | L-Z | `dz −0,44` Car, Cyclist, Pedestrian | **có**, `lo6_fixed.json`, 192 → 192 box, cả 3 class | **L-Z vẫn còn** (do Pedestrian) — tạm thời, chờ bản cuối | **đạt 2/2** (Car p6 s04f47, Cyclist p7 s01f43; P1 xác nhận); không có box Pedestrian | Pedestrian đã sửa nhưng còn +0,433 m; P1 kiểm Ped 578 [CHỜ]; ≈ 10/56 Cyclist sát đất có thể bị hạ chìm |
 
-lo6, chỉ số trước → sau sửa:
+lo6, chỉ số trước → sau sửa (tạm thời: `batch_report_sau_sua.json` commit `e8bc0e0`):
 
 | Chỉ số | Car | Cyclist | Pedestrian |
 |---|---|---|---|
@@ -181,8 +181,9 @@ Thay đổi khác do sửa:
 - **Cờ cả lô lo6:** E2 70,3 % → 37,0 %; E6 4,2 % → 3,1 % (hạ box làm thay đổi số điểm rơi vào box).
 - **Cờ cả lô lo4:** E2 30,6 % → 31,8 %; E6 5,3 % → 1,8 % (box lớn hơn chứa thêm điểm).
 - **Các lô không sửa:** không lô nào đổi cờ, số box giữ nguyên (lo1 L-XY, lo2 L-SIZE, lo3 L-NONE, lo5 L-NONE). Chỉ cột "median các lô khác" thay đổi, vì lo6 nằm trong phép so chéo. Đây là thay đổi dự kiến.
+- **Cờ script khác kết luận cuối:** sau sửa, script vẫn báo lo1 L-XY và lo2 L-SIZE. Đây là cờ tự động trên lô không sửa, không phải lỗi của quy trình sửa. Kết luận cuối là của người: lo1 Hold (không sửa), lo2 L-NONE (cảnh báo nhầm, không sửa; giữ lỗi lẻ E3 p12, E7 p23). Nhóm không đổi ngưỡng để làm mất hai cờ này.
 
-Trạng thái: lo6 đã quyết định, đã sửa cả 3 class, đã nghiệm thu cho Car và Cyclist (script hết cờ, vòng 3 đạt 2/2, P1 xác nhận). Pedestrian đã sửa nhưng **chưa đạt**: còn lệch +0,43 m, vòng 3 không có box Pedestrian nên không dùng kết quả vòng 3 cho class này. lo4 đã quyết định sửa, **đã sửa Car**, script hết cờ cấp lô (L-NONE), nhưng **chưa nghiệm thu vòng 3**. Không kết luận cả 135 box đạt guideline.
+Trạng thái: lo6 đã quyết định, đã sửa cả 3 class, Car và Cyclist đạt (script hết cờ, vòng 3 đạt 2/2, P1 xác nhận). Pedestrian đã sửa nhưng **chưa đạt**: còn lệch +0,433 m, vòng 3 không có box Pedestrian nên không dùng kết quả vòng 3 cho class này. Cột sau sửa lo6 **chưa khóa**: P1 đang kiểm Ped 578; nếu P4 sửa bổ sung Pedestrian, số sau sửa lo6 sẽ thay bằng bản cuối [CHỜ]. lo4 đã quyết định sửa, **đã sửa Car**, script hết cờ cấp lô (L-NONE), nhưng **chưa nghiệm thu vòng 3**. Không kết luận cả 135 box đạt guideline.
 
 ## 3. Nguyên nhân gốc
 
@@ -239,7 +240,7 @@ Day 24, nhóm kiểm lỗi người gán trên từng box. Day 25 kiểm lỗi l
 ## 5. Chưa xem
 
 - **Vòng 3 lo4:** 2 box Car sau sửa chưa có kết quả [CHỜ P4]. 61/135 Car lo4 vẫn ngoài Bảng 4.3 sau sửa; chưa mở box xem kích thước mới có khớp xe thật không.
-- **lo6 Pedestrian:** đã sửa `dz −0,44` (+0,873 → +0,433 m) nhưng vẫn lệch; n = 5, chưa mở box Pedestrian để biết phần còn lại là lỗi hay nhiễu. ≈ 10/56 Cyclist vốn sát đất có thể bị hạ chìm 0,44 m; chưa mở kiểm.
+- **lo6 Pedestrian:** đã sửa `dz −0,44` (+0,873 → +0,433 m) nhưng vẫn lệch; n = 5. P1 đang kiểm box Ped 578 bằng lượt dự phòng [CHỜ kết quả và gói sau sửa cuối của P4]. ≈ 10/56 Cyclist vốn sát đất có thể bị hạ chìm 0,44 m; chưa mở kiểm.
 - **4 box nghi vấn** (lo3 p13, p6, p18; lo4 p14): chưa đủ bằng chứng, không mở thêm (giới hạn lượt). Chưa ghi loại vật bị đặt box ở lo3, lo4, lo5.
 - **lo1 p27/900:** không có trong kết luận cuối [CHỜ `audit_log.csv`].
 - **Cờ script theo class × khoảng cách sau sửa:** bảng 2a là trước sửa. Chưa có bảng tương ứng cho lo4, lo6 sau sửa (chỉ có tỉ lệ cờ cả lô ở 2e).
