@@ -99,7 +99,7 @@ Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chi�
 
    Theo em, lỗi cả lô là lỗi lặp lại có hệ thống trên cùng một class và có sự khác biệt rõ so với các lô khác của cùng model. Lỗi một box chỉ là sai sót riêng lẻ, chưa đủ để kết luận cả lô bị lỗi.
 
-   Ví dụ, lo4 có `L-SIZE` vì chiều dài Car chỉ bằng 0,801 lần kích thước điển hình, trong khi các lô khác là 0,914. Trước sửa, 0/135 Car lo4 đạt kích thước theo Bảng 4.3. Có thể kiểm tra trong `batch_report.json`, tại các trường `size_*_car` và `inside_4_3_car`.
+   Ví dụ, lo4 có `L-SIZE` vì chiều dài Car chỉ bằng 0,801 lần kích thước điển hình, trong khi các lô khác là 0,914. Trước sửa, 0/135 Car lo4 đạt kích thước theo Bảng 4.3, trong khi ở các lô khác khoảng 57% Car đạt. Có thể kiểm tra trong `batch_report.json`, tại các trường `size_*_car` và `inside_4_3_car`.
 
    Ngược lại, lo2 chỉ có 1/3 Cyclist được mở xác nhận lỗi E3, chưa đủ ngưỡng 2/3 của nhóm để kết luận lỗi cả lô.
 
@@ -113,4 +113,4 @@ Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chi�
 
 3. **Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quyết định gì và ghi ở đâu?**
 
-   Em sẽ kiểm tra hết 7 box và chọn Hold vì không đủ số mẫu QC theo quy định. Nhóm ghi `qc_shortfall` và `root_cause` trong `diagnosis.json`, đồng thời ghi seed và lý do chọn Hold trong `decision.md`. Không tự chuyển sang Release khi chưa đủ bằng chứng.
+   Em sẽ kiểm tra hết 7 box và chọn Hold vì không đủ số mẫu QC theo quy định: mỗi lô cần tối thiểu 8 box QC. Nhóm giữ Hold đến lúc nộp. Nhóm ghi `qc_shortfall` và `root_cause` trong `diagnosis.json`, đồng thời ghi seed và lý do chọn Hold trong `decision.md`. Không tự chuyển sang Release khi chưa đủ bằng chứng.
