@@ -11,7 +11,7 @@ Nhóm Newlife_T026. Phần được giao trong `TEAM.md`:
 
 | Chặng | Trạng thái | Bằng chứng |
 |---|---|---|
-| T1 · đo mốc pre-label | Đã nộp báo cáo theo phương án P1 phê duyệt (PR #9, chờ P1 review). **Phần đo công sửa chưa thực hiện được:** chưa nhận frame Day 24 và CSV v1, đã hỏi coach lúc 15:40, đến giờ khoá chưa có phản hồi. Phần "3 box tin / không tin" lấy từ box đã mở ở T4 | `ket-qua/prelabel_report.md` |
+| T1 · đo mốc pre-label | Đã nộp báo cáo theo phương án P1 phê duyệt: PR #9, P1 merge (`4fe18fc`). **Phần đo công sửa chưa thực hiện được:** chưa nhận frame Day 24 và CSV v1, đã hỏi coach lúc 15:40, đến giờ khoá chưa có phản hồi. Phần "3 box tin / không tin" lấy từ box đã mở ở T4 | `ket-qua/prelabel_report.md` |
 | T3 · script đo cả lô | Xong, P1 nghiệm thu. P1 viết bản đầu script (PR #1, `0eb5979`). Tôi review, thêm 40 test biên và viết `script_note.md` (`2488ac3`). Tôi không sửa logic hay ngưỡng. Trên main sau merge (`d1f62a8`): **108/108 test PASS**, checkpoint plan và script đạt | PR #1, `tests/test_batch_rules_edge.py`, `ket-qua/script_note.md` |
 | T4 · mở box | Xong: tôi mở **8/8** box vòng 2 (lo3 4, lo4 4), xem qua màn hình chủ máy P2. Ngân sách cả nhóm **30/40** lượt | `ket-qua/audit_log.csv` (P2 ghi) |
 | T5 · báo cáo lỗi model | Xong, P1 nghiệm thu. PR #5 merge; PR #8 (bổ sung theo review) merge. Lúc nghiệm thu có **9 phiếu** (TK-1..TK-9), sau đó bổ sung **TK-10** (box ma trên xe ego) | `ket-qua/model_defect_report.md`, `ket-qua/tickets/` |
@@ -95,15 +95,15 @@ Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chi�
 
 ## Exit ticket
 
-1. **Lỗi cả lô khác lỗi một box thế nào?**
+1. **Lỗi cả lô của lô khác lỗi một box thế nào? Nêu một mã `L-*` và một số đo đủ để người khác xác minh kết luận của bạn.**
    - Lỗi cả lô lặp trên cả một class và lệch rõ so với các lô khác cùng model. Lỗi một box chỉ xảy ra lẻ ở vài box.
    - Ví dụ `L-SIZE` ở lo4: Car dài/rộng/cao bằng 0,801/0,826/0,822 lần kích thước điển hình, trong khi các lô khác là 0,914/0,965/0,965; 0/135 Car lo4 nằm trong Bảng 4.3. Người khác kiểm lại bằng `batch_report.json` (lo4, `size_*_car`, `inside_4_3_car`).
    - Ngược lại, lo2 p12 Cyclist bị E3 (box dài 2,39 m so với vật ≈ 1,3 m) chỉ là lỗi một box. Lỗi đó không lặp, nên lô vẫn L-NONE.
-2. **Sau một phép sửa, bằng chứng nào cho giữ hay hoàn tác?**
+2. **Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác? Nêu một chỉ số trước và sau sửa, và cách xác minh trên box khác.**
    - Giữ khi chỉ số cả lô về mức các lô khác và các box chưa từng mở cũng đạt; hoàn tác nếu lô tệ hơn.
    - lo4 sau khi nhân kích thước Car 1,141/1,168/1,174 (giữ đáy): chiều dài Car từ 0,801 lên 0,914 lần điển hình, Car trong Bảng 4.3 từ 0 % lên 54,8 %, script ra L-NONE.
    - Xác minh trên box khác: vòng 3 mở 2 Car chưa mở ở vòng 2 (s05f09 p17, s02f27 p9) trên `lo4_fixed.json`, đạt 2/2.
    - Hạn chế: p28 sau sửa vẫn rộng 1,64 m và đáy lún, nên tôi không coi cả 135 Car đã đạt.
-3. **Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC?**
+3. **Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quyết định gì và ghi ở đâu?**
    - Nhóm xem hết 7 box, chọn **Hold** và giữ Hold đến lúc nộp.
    - Ghi `qc_shortfall` trong `diagnosis.json` (ví dụ "Còn 7 box trong bán kính 50 m sau sửa") cùng `root_cause`. Ghi seed và lý do trong `decision.md`.
