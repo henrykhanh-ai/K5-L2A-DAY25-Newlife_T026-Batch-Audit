@@ -1,12 +1,12 @@
 # Báo cáo lỗi model · Nhóm Newlife_T026
 
-<!-- P3, 11/12 ~20:55. Bản khóa. Nguồn: audit_log.csv (P2, an/audit-log 03d415f); fix_log.csv, batch_report_sau_sua.json, lo4_fixed.json, lo6_fixed.json (P4, quan/day25-data-qc bef1666). -->
+<!-- P3, 11/12 ~20:55. Bản khóa. Nguồn: audit_log.csv (P2, an/audit-log 03d415f; cột `fixed` lo4 theo 54c350b, PR #7); fix_log.csv, batch_report_sau_sua.json, lo4_fixed.json, lo6_fixed.json (P4, quan/day25-data-qc bef1666). Bổ sung sau nghiệm thu T5: box ma trên xe ego từ QC T6 (P1 xác nhận), TK-10. -->
 
 ## 1. Tóm tắt
 
 Script cảnh báo 4/6 lô (lo6 L-Z, lo4 L-SIZE, lo1 L-XY, lo2 L-SIZE). Nhóm đã mở 30 box (`audit_log.csv`: 30/40 lượt, vòng 2 25 lượt, vòng 3 5 lượt; dự phòng dùng 2/4). Sau khi mở box, hai lô được xác nhận lỗi cả lô:
-- **lo6 L-Z:** đáy box cả lô bị nâng khoảng 0,44 m. Đã sửa `dz −0,44` cho cả 3 class. Sau sửa, Car và Cyclist hết cờ, vòng 3 đạt 2/2 (1 Car, 1 Cyclist; P1 xác nhận). Pedestrian (5 box) cũng đã sửa, median +0,873 → +0,433 m, nên script vẫn cờ L-Z. Box Pedestrian pp_id 578 mở bằng lượt dự phòng: khe hở khoảng 0,1–0,3 m, không còn hở rõ, độ tin cậy vừa; P1 xác nhận đạt. Tổng kiểm sau sửa 3/3 đạt. **P1 chốt Release, không sửa thêm.**
-- **lo4 L-SIZE** (P1 chốt): Car nhỏ đồng loạt cả ba chiều. Đã sửa riêng 135 box Car (scale 1,141 / 1,168 / 1,174, giữ đáy). Script sau sửa: L-NONE, kích thước Car về mức các lô khác, 54,8 % Car nằm trong Bảng 4.3 (trước sửa 0 %). Vòng 3 lo4 đạt 2/2 (P4). Còn lại: 61/135 Car vẫn ngoài Bảng 4.3, và lỗi đáy lún E2 của p28 chưa khắc phục vì sửa giữ đáy.
+- **lo6 L-Z:** đáy box cả lô bị nâng khoảng 0,44 m. Đã sửa `dz −0,44` cho cả 3 class. Sau sửa, Car và Cyclist hết cờ, vòng 3 đạt 2/2 (1 Car, 1 Cyclist; P2 mở trên bản đã sửa, P1 chốt). Pedestrian (5 box) cũng đã sửa, median +0,873 → +0,433 m, nên script vẫn cờ L-Z. Box Pedestrian pp_id 578 mở bằng lượt dự phòng: khe hở khoảng 0,1–0,3 m, không còn hở rõ, độ tin cậy vừa; P2 mở trên bản đã sửa, P1 chốt đạt. Tổng kiểm sau sửa 3/3 đạt. **P1 chốt Release, không sửa thêm.**
+- **lo4 L-SIZE** (P1 chốt): Car nhỏ đồng loạt cả ba chiều. Đã sửa riêng 135 box Car (scale 1,141 / 1,168 / 1,174, giữ đáy). Script sau sửa: L-NONE, kích thước Car về mức các lô khác, 54,8 % Car nằm trong Bảng 4.3 (trước sửa 0 %). Vòng 3 lo4 đạt 2/2 (P4). Còn lại: 61/135 Car vẫn ngoài Bảng 4.3, và p28 chưa khắc phục: sau sửa vẫn rộng 1,64 m < 1,7 m (E3), đáy lún E2 còn nguyên vì sửa giữ đáy.
 
 Hai cảnh báo còn lại không thành lỗi cả lô, và script sau sửa **vẫn báo cờ** ở hai lô này vì không sửa (đúng dự kiến): lo2 script báo L-SIZE nhưng mở box xác nhận cảnh báo nhầm, P1 kết luận L-NONE; lo1 script báo L-XY, không xác nhận, P1 để Hold vì box ma. lo3 và lo5 là L-NONE. Như vậy, sau sửa script còn cờ ở 3 lô, nhưng kết luận của người khác: lo1 Hold, lo2 L-NONE (cảnh báo nhầm), lo6 Release.
 
@@ -140,9 +140,9 @@ Vòng 2 (25 box, trước sửa):
 Ghi nhận lỗi vòng 2 theo mã: E1 1, E2 6 (lo6 5 + lo4 p28), E3 4 (lo4 3 + lo2 p12), E6 5, E7 2. Tổng **18 ghi nhận trên 17 box**, vì lo4 p28 có cả E2 và E3. Mức: `nang` 6 (E1, E6), `chinh` 12 (E2, E3, E7).
 
 Cột `fixed` trong `audit_log.csv` theo quy ước của P2: `Y` = đã sửa và đã xác minh ở vòng 3; `N` = chưa sửa hoặc chưa xác minh sau sửa.
-- 5 dòng E2 lo6 và 3 dòng E3 lo4 ghi `Y`: lô đã sửa và vòng 3 của lô đạt.
-- Dòng E2 p28 giữ `N`, vì `--keep-base` không sửa đáy lún 0,35 m (TK-9).
-- Ghi chú của P3: `Y` ở đây xác nhận theo lô, không phải từng box được mở lại. Vòng 3 lo4 mở p17 và p9, không mở p5, p28, p31. Trong `lo4_fixed.json`, p5 và p31 đã nằm trong Bảng 4.3, còn p28 rộng 1,64 m < 1,7 m (vẫn ngoài bảng, nhưng trong mức nới 15 %).
+- 5 dòng E2 lo6 và 2 dòng E3 lo4 (p5, p31) ghi `Y`: lô đã sửa và vòng 3 của lô đạt; với p5, p31 đây là nghiệm thu cấp lô (box không mở lại, số sau sửa nằm trong Bảng 4.3).
+- Hai dòng của p28 ghi `N`: E3 vì box không mở lại và sau sửa vẫn rộng 1,64 m < 1,7 m; E2 vì `--keep-base` không sửa đáy lún 0,35 m (TK-9).
+- Ghi chú của P3: `Y` của p5, p31 xác nhận theo lô, không phải từng box được mở lại. Vòng 3 lo4 mở p17 và p9, không mở p5, p28, p31. p28 rộng 1,64 m nằm trong mức nới 15 % của script nhưng ngoài Bảng 4.3, nên sổ giữ E3 `N`.
 
 Vòng 3 (sau sửa): **5/5 đạt** (lo6 3/3, lo4 2/2). Đây là mẫu 5 box sau sửa, không phải kết luận cho toàn bộ box đã sửa (lo4 135 Car, lo6 192 box).
 
@@ -218,6 +218,7 @@ Trạng thái lo4: đã quyết định sửa, **đã sửa Car**, script hết 
 | lo2 | Không có lỗi cả lô (cảnh báo nhầm) | Chỉ chiều cao Cyclist lệch (0,87 so với 1,03), chiều rộng lại lớn hơn. Mở 3 Cyclist: 1 E3 (p12, box dài 2,39 m so với vật ≈ 1,3 m), 1 E7, 1 OK; Car đối chứng OK |
 | lo3 | Không có lỗi cả lô thấy được (L-NONE) | 0/4 E1 xác nhận, 1/4 đúng hướng, 3/4 chưa xác định; không đạt 3/4 cho L-YAW. **0/4 E1 không có nghĩa 4 box đúng hướng** |
 | cả 6 | **Model:** hồi quy kích thước Car thiên ngắn (TK-2) | Car dài = 0,91 × 4,42 m (median 5 lô không bị L-SIZE); chỉ 51–69 % Car trong Bảng 4.3 |
+| cả 6 | **Model:** box ma trên xe thu dữ liệu (ego), phát hiện ở QC T6 (TK-10) | 2 box xác nhận ở lo3; 32 box có tâm cách gốc < 3 m ở cả 6 lô là ứng viên, chưa mở. Xem đoạn "Box ma trên xe ego" |
 | lo1, lo2 | **Model:** lỗi lẻ tâm Cyclist lệch (TK-8) | Mỗi lô 1/4 box mở E7 (lo1 ≈ 0,3 m, lo2 ≈ 0,45 m); không lặp cả lô |
 
 Theo README, chỉ gọi là lỗi model khi lệch giống nhau ở nhiều lô; lệch riêng một lô là lỗi lô.
@@ -240,6 +241,21 @@ Nhận xét:
 - **Script không bắt được.** Cờ E6 chỉ dành cho box dưới 5 điểm LiDAR. Box ma đặt lên vật thật đứng yên có nhiều điểm nên lọt: 0/5.
 - **Chưa đủ bằng chứng cho nguyên nhân sâu hơn.** Báo cáo không kết luận box ma do thiếu dữ liệu train hay do kiến trúc model.
 
+**Box ma trên xe ego (bổ sung sau nghiệm thu T5, phát hiện ở QC T6, P1 xác nhận).** Đây là kiểu box ma khác với box ma trên vật ven đường ở trên: box Car đặt lên chính xe thu dữ liệu, tâm gần gốc tọa độ LiDAR.
+
+- **Đã xác nhận (2 box, lo3 s01f33, Car, E6 nang):** p14 (pp_id 186, Object ID 10135), tâm cách gốc 0,9 m, nằm trong mẫu QC (`qc.csv`); p8 (pp_id 342, Object ID 10129), tâm cách gốc 1,2 m, thấy khi xem frame này, ngoài mẫu QC nên không thêm vào `qc.csv`. Không có Car độc lập ở vị trí hai box. Script không cờ hai box này.
+- **Ứng viên (thống kê P1, P3 đối chiếu lại trên file nhãn):** số box có tâm cách gốc < 3 m.
+
+| Lô | lo1 | lo2 | lo3 | lo4 | lo5 | lo6 | Tổng |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Box tâm < 3 m | 7 | 1 | 7 | 5 | 5 | 7 | **32** |
+
+- 32 box gồm 31 Car, 1 Truck (lo2), có cả p14 và p8. Không box nào đã mở ở T4. Script không cờ E6 box nào (16 box có cờ E2, 5 box có cờ E3).
+- **Đọc số liệu:** lô nào cũng có box gần gốc, nên đây là dấu hiệu lỗi model xuyên cả 6 lô. Tuy vậy, chỉ p14 và p8 là box ma đã xác nhận. 30 box còn lại là nhóm cần xem, **không** được gọi là box ma.
+- **Không cộng dồn:** 2 box này không cộng vào 5 E6 vòng 2 của T4 và không tính vào 40 lượt audit (T6 là đợt QC riêng). lo3 vẫn Release theo P1.
+- **Không sửa tự động:** nhóm không áp quy tắc xoá mọi box có tâm < 3 m, vì có thể xoá nhầm vật thật ở sát xe.
+- **Đề nghị cho đội model:** xem xét cơ chế loại điểm phản xạ của xe ego và vùng hình học thân xe quanh cảm biến. Kiểm chứng trên mẫu có vật thật ở gần cảm biến. Chưa có bằng chứng để kết luận nguyên nhân nằm ở dữ liệu huấn luyện.
+
 **Phiếu lỗi ↔ nhóm P1 gợi ý.** Số hiệu phiếu giữ nguyên để truy vết. Mỗi lỗi của một box chỉ nằm ở một phiếu.
 
 | Nhóm P1 | Phiếu | Box tính trong phiếu |
@@ -250,6 +266,7 @@ Nhận xét:
 | E7 Cyclist lệch tâm lo1 p3, lo2 p23 | TK-8 (mới) | 2 E7 |
 | E2 p28 (P1 bổ sung) | TK-9 (mới) | 1 E2. Box này cũng có E3 nhưng E3 tính ở TK-4: một box, hai mã lỗi, không đếm trùng mã |
 | E1 lo5 (giữ) | TK-5 | 1 E1 |
+| E6 box ma trên xe ego (P1 bổ sung sau T6) | TK-10 (mới) | 2 E6 xác nhận ở lo3 (p14, p8), phát hiện ở QC T6; không cộng vào 5 E6 của T4. 32 box gần gốc là ứng viên, không đếm |
 | (ngoài gợi ý) Car ngắn, lỗi chung model | TK-2 | thống kê, không đếm box mở |
 
 Các box nghi vấn ở lo3 và lo4 không có phiếu. Lỗi E3 p12 ở lo2 đã xác nhận nhưng chưa có phiếu riêng (P1 không yêu cầu).
