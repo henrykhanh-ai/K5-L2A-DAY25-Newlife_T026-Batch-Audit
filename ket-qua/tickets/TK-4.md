@@ -15,5 +15,5 @@
   - *Quyết định sửa (P1):* `--class Car --scale-l 1.141 --scale-w 1.168 --scale-h 1.174 --keep-base`, P4 thực hiện.
   - *Đã sửa (P4):* `lo4_fixed.json`, 170 box (không đổi), chỉ 135 Car được nhân hệ số; Cyclist, Pedestrian giữ nguyên; `fix_log.csv` dòng lo4 Car, n = 135, tỉ lệ dài 0,801 → 0,914.
   - *Kiểm sau sửa (`batch_report_sau_sua.json`, P3 đối chiếu):* lô **L-NONE**. Car dài/rộng/cao 0,801/0,826/0,822 → 0,914/0,964/0,965 lần điển hình (lô khác 0,914/0,965/0,965); Car trong Bảng 4.3 0/135 → 74/135 (54,8 %, lô khác 57,5 %); median đáy Car −1,699 m trước và sau (giữ đáy); cờ E3 cả lô 28,8 % → 1,2 %. 3 box đã mở: p5 4,04 × 1,80 × 1,62 m và p31 4,01 × 1,83 × 1,53 m nằm trong Bảng 4.3; p28 4,04 × 1,64 × 1,53 m vẫn hẹp hơn 1,7 m và đáy vẫn lún (TK-9).
-  - *Nghiệm thu:* vòng 3 P4 kiểm 2 box Car [CHỜ P4]; `rechecked` trong `fix_log.csv` còn trống.
+  - *Nghiệm thu:* vòng 3 P4 kiểm 2 box Car, P4 đang chờ P1 chọn box [CHỜ]; `rechecked` trong `fix_log.csv` (commit `1ae481f`) còn trống.
   - *Còn lại:* 61/135 Car (45 %) vẫn ngoài Bảng 4.3, mức tương đương các lô khác (lỗi chung của model, TK-2); không kết luận cả 135 box đạt guideline.
