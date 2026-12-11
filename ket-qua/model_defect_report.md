@@ -1,12 +1,12 @@
 # Báo cáo lỗi model · Nhóm Newlife_T026
 
-<!-- P3, 11/12 ~19:15. Các ô [CHỜ …] chờ: lo4 sau sửa và vòng 3 lo4 (P4); audit_log.csv (P2); bảng class × khoảng cách cho 5 lô (P4). -->
+<!-- P3, 11/12 ~20:00. Chỉ còn [CHỜ]: vòng 3 lo4 (P4) và đối chiếu audit_log.csv (P2). -->
 
 ## 1. Tóm tắt
 
 Script cảnh báo 4/6 lô (lo6 L-Z, lo4 L-SIZE, lo1 L-XY, lo2 L-SIZE). Nhóm đã mở 27 box (sổ P2: 27/40 lượt). Sau khi mở box, hai lô được xác nhận lỗi cả lô:
 - **lo6 L-Z:** đáy box cả lô bị nâng khoảng 0,44 m. Đã sửa `dz −0,44` cho cả 3 class. Sau sửa, Car và Cyclist hết cờ, vòng 3 đạt 2/2 (1 Car, 1 Cyclist; P1 xác nhận). Pedestrian (5 box) cũng đã sửa nhưng vẫn lệch +0,43 m, nên lô vẫn bị cờ L-Z.
-- **lo4 L-SIZE** (P1 chốt): Car nhỏ đồng loạt. Quyết định sửa riêng Car; P4 chưa có kết quả sửa.
+- **lo4 L-SIZE** (P1 chốt): Car nhỏ đồng loạt cả ba chiều. Đã sửa riêng 135 box Car (scale 1,141 / 1,168 / 1,174, giữ đáy). Script sau sửa: L-NONE, kích thước Car về mức các lô khác, 54,8 % Car nằm trong Bảng 4.3 (trước sửa 0 %). Vòng 3 lo4 chưa có kết quả, nên lô **chưa nghiệm thu**.
 
 Hai cảnh báo còn lại không thành lỗi cả lô: lo2 là cảnh báo nhầm (L-NONE); lo1 không xác nhận L-XY nhưng lô để Hold vì box ma. lo3 và lo5 là L-NONE.
 
@@ -19,14 +19,61 @@ Ba loại số dưới đây khác nhau, không cộng lẫn:
 - **Lỗi xác nhận:** người mở box thấy lỗi và P1 đã chốt.
 - **Nghi vấn:** người mở box nghi có lỗi nhưng chưa đủ bằng chứng. Không có mã lỗi chính thức, không tính vào lỗi.
 
-**2a. Cờ script theo class × khoảng cách** (lo5, P3 tính lại từ `data/lo5/prelabel.json` và `flags.csv`). 5 lô còn lại chưa có: [CHỜ P4 chạy trên máy chung, có cột class].
+**2a. Box có cờ script theo class × khoảng cách × lô (trước sửa).** Nguồn: `thongke_class_khoangcach_lo.csv` của P4, chạy trên máy chung. Khoảng cách tính theo tâm box. P3 đã kiểm file này:
+- **Schema:** 6 cột (`lot, class, band, total_boxes, flagged_boxes, flag_rate`), 69 dòng.
+- **Khóa:** mỗi tổ hợp lô × class × dải chỉ có một dòng. 11 tổ hợp không có dòng vì lô đó không có box của class đó ở dải đó (không có dòng nào 0 box).
+- **Làm tròn:** `flag_rate` làm tròn 3 chữ số, khớp `flagged/total` ở cả 69 dòng.
+- **Khớp với file theo lô:** cộng theo lô × dải khớp đúng 24 ô của `thongke_loi_theo_khoangcach.csv` (456/1 092).
+- **Khớp với `flags.csv`:** số box có cờ theo class × lô khớp đúng số box không trùng trong `flags.csv`, bản tạo từ `batch_report.json` **trước sửa**. Vì vậy đây là thống kê trước sửa (lo4 Car 65 và lo6 Car 93 box có cờ là số trước sửa).
+- **Kiểm độc lập:** tính lại lo5 từ `data/lo5/prelabel.json` ra khớp 12/12 ô.
 
-| Batch | Class | Mã | < 15 m | 15–30 m | 30–50 m | Nguồn số |
-|---|---|---|---:|---:|---:|---|
-| lo5 | Car | E2 | 8/29 (28 %) | 13/36 (36 %) | 15/58 (26 %) | flags.csv + prelabel.json lo5 |
-| lo5 | Car | E6 | 0/29 (0 %) | 8/36 (22 %) | 2/58 (3 %) | flags.csv + prelabel.json lo5 |
-| lo5 | Cyclist | E2 | 3/4 (75 %) | 9/24 (38 %) | 6/21 (29 %) | flags.csv + prelabel.json lo5 |
-| lo5 | Pedestrian | E2 | 2/2 (100 %) | 3/6 (50 %) | 2/2 (100 %) | flags.csv + prelabel.json lo5 |
+Ô in đậm: tỉ lệ cờ ≥ 60 % với ít nhất 10 box. Ô ít hơn 10 box chỉ để tham khảo, không kết luận.
+
+| Lô | Class | 0–10 m | 10–20 m | 20–30 m | ≥ 30 m | Cả lô |
+|---|---|---:|---:|---:|---:|---:|
+| lo1 | Car | 6/14 (43 %) | 7/29 (24 %) | 19/41 (46 %) | 24/58 (41 %) | 56/142 (39 %) |
+| lo1 | Cyclist | 1/2 (50 %) | **16/21 (76 %)** | **13/21 (62 %)** | 8/25 (32 %) | 38/69 (55 %) |
+| lo1 | Pedestrian | – | 0/2 (0 %) | 2/2 (100 %) | 4/5 (80 %) | 6/9 (67 %) |
+| lo2 | Car | 1/8 (13 %) | 1/16 (6 %) | 2/10 (20 %) | 4/48 (8 %) | 8/82 (10 %) |
+| lo2 | Cyclist | 0/2 (0 %) | 1/6 (17 %) | 4/11 (36 %) | 4/15 (27 %) | 9/34 (26 %) |
+| lo2 | Pedestrian | – | 1/6 (17 %) | 0/2 (0 %) | 1/6 (17 %) | 2/14 (14 %) |
+| lo2 | Truck | 0/3 (0 %) | – | 1/3 (33 %) | 0/5 (0 %) | 1/11 (9 %) |
+| lo2 | Bus | – | – | – | 1/4 (25 %) | 1/4 (25 %) |
+| lo3 | Car | 1/19 (5 %) | 5/28 (18 %) | 4/27 (15 %) | 23/64 (36 %) | 33/138 (24 %) |
+| lo3 | Cyclist | 1/2 (50 %) | 5/11 (45 %) | 3/11 (27 %) | 6/14 (43 %) | 15/38 (39 %) |
+| lo3 | Pedestrian | – | 0/1 (0 %) | 1/2 (50 %) | 2/4 (50 %) | 3/7 (43 %) |
+| lo4 | Car | **10/13 (77 %)** | 14/34 (41 %) | 17/32 (53 %) | 24/56 (43 %) | 65/135 (48 %) |
+| lo4 | Cyclist | – | 5/7 (71 %) | **8/13 (62 %)** | 1/10 (10 %) | 14/30 (47 %) |
+| lo4 | Pedestrian | – | – | 0/2 (0 %) | 2/3 (67 %) | 2/5 (40 %) |
+| lo5 | Car | 4/15 (27 %) | 7/25 (28 %) | 14/25 (56 %) | 16/58 (28 %) | 41/123 (33 %) |
+| lo5 | Cyclist | 0/1 (0 %) | 4/7 (57 %) | 8/20 (40 %) | 6/21 (29 %) | 18/49 (37 %) |
+| lo5 | Pedestrian | 1/1 (100 %) | 2/2 (100 %) | 2/5 (40 %) | 2/2 (100 %) | 7/10 (70 %) |
+| lo6 | Car | **18/20 (90 %)** | **25/31 (81 %)** | 18/32 (56 %) | **32/45 (71 %)** | 93/128 (73 %) |
+| lo6 | Cyclist | 2/2 (100 %) | **16/16 (100 %)** | **16/22 (73 %)** | 6/19 (32 %) | 40/59 (68 %) |
+| lo6 | Pedestrian | – | 1/1 (100 %) | 1/2 (50 %) | 2/2 (100 %) | 4/5 (80 %) |
+
+Gộp 6 lô theo class:
+
+| Class | 0–10 m | 10–20 m | 20–30 m | ≥ 30 m | Cả 6 lô |
+|---|---:|---:|---:|---:|---:|
+| Car | 40/89 (45 %) | 59/163 (36 %) | 74/167 (44 %) | 123/329 (37 %) | 296/748 (40 %) |
+| Cyclist | 4/9 (44 %) | 47/68 (69 %) | 52/98 (53 %) | 31/104 (30 %) | 134/279 (48 %) |
+| Pedestrian | 1/1 (100 %) | 4/12 (33 %) | 6/15 (40 %) | 13/22 (59 %) | 24/50 (48 %) |
+| Truck | 0/3 (0 %) | – | 1/3 (33 %) | 0/5 (0 %) | 1/11 (9 %) |
+| Bus | – | – | – | 1/4 (25 %) | 1/4 (25 %) |
+| Car, 4 lô không có lỗi cả lô (lo1, lo2, lo3, lo5) | 12/56 (21 %) | 20/98 (20 %) | 39/103 (38 %) | 67/228 (29 %) | 138/485 (28 %) |
+| Cyclist, 4 lô không có lỗi cả lô (lo1, lo2, lo3, lo5) | 2/7 (29 %) | 26/45 (58 %) | 28/63 (44 %) | 24/75 (32 %) | 80/190 (42 %) |
+
+Đọc bảng:
+- **Nhóm cờ cao đều nằm ở lô có lỗi cả lô đã xác nhận.**
+  - lo6 Car 0–20 m: 18/20 và 25/31 box có cờ; lo6 Cyclist 10–30 m: 16/16 và 16/22 box có cờ. Đây là đáy bị nâng (L-Z).
+  - lo4 Car 0–10 m: 10/13 box có cờ. Đây là kích thước co (L-SIZE).
+- **Các nhóm cờ cao khác không thuộc lỗi cả lô đã xác nhận.**
+  - lo1 Cyclist 10–30 m: 16/21 và 13/21 box có cờ. lo1 là lô có box ma và có cờ E6 Cyclist (2b).
+  - lo4 Cyclist 20–30 m: 8/13 box có cờ. Cyclist lo4 không bị co kích thước (P1); cờ Cyclist lo4 chủ yếu là E2 (14/30, 2b), mức tương đương các lô khác.
+- **4 lô không có lỗi cả lô:** cờ Car 20–21 % ở dưới 20 m, 38 % ở 20–30 m, 29 % ở ≥ 30 m. Không tăng đều theo khoảng cách.
+- **Class ít box:** Pedestrian (5–14 box mỗi lô), Truck, Bus quá ít box, không kết luận theo ô.
+- **Dải ≥ 30 m bị kéo thấp:** dải này gồm cả box ngoài 50 m mà script không gắn cờ (xem 2c).
 
 **2b. Cờ script theo class × lô** (mọi khoảng cách trong 50 m; `flags.csv`, số box từ `batch_report.json` trước sửa):
 
@@ -42,12 +89,13 @@ Ba loại số dưới đây khác nhau, không cộng lẫn:
 
 Các ô in đậm trùng lô script cảnh báo. Pedestrian chỉ có 5–13 box mỗi lô nên tỉ lệ dao động mạnh, không kết luận theo lô.
 
-**2c. Box có cờ script theo lô × khoảng cách.** Nguồn: `thongke_loi_theo_khoangcach.csv` của P4, chạy trên máy chung. P3 đã kiểm file này:
-- Schema 5 cột (`lot, band, total_boxes, flagged_boxes, flag_rate`), 24 dòng = 6 lô × 4 dải.
-- Tổng từng lô khớp số box có cờ không trùng trong `flags.csv`. Một box bị nhiều cờ chỉ đếm một lần: 456 box, trong khi `flags.csv` có 516 dòng.
-- `flag_rate` làm tròn 3 chữ số, khớp `flagged/total` ở cả 24 dòng.
-- Tính lại lo5 từ prelabel ra khớp từng ô.
-- **File không có cột class.**
+**2c. Box có cờ script theo lô × khoảng cách (trước sửa).** Nguồn: `thongke_loi_theo_khoangcach.csv` của P4. P3 đã kiểm file này:
+- **Schema:** 5 cột, 24 dòng = 6 lô × 4 dải.
+- **Không đếm trùng:** một box bị nhiều cờ chỉ đếm một lần, nên có 456 box có cờ trong khi `flags.csv` có 516 dòng.
+- **Làm tròn:** `flag_rate` khớp ở cả 24 dòng.
+- **Khớp file class:** bảng này bằng đúng tổng của bảng 2a.
+
+Mẫu số ở 2a, 2c gồm cả box ngoài 50 m. Ở 2b, mẫu số chỉ gồm box trong 50 m. Ví dụ lo2 Car: 82 box ở 2a, 61 box ở 2b.
 
 | Lô | 0–10 m | 10–20 m | 20–30 m | ≥ 30 m | Cả lô |
 |---|---:|---:|---:|---:|---:|
@@ -64,7 +112,7 @@ Các ô in đậm trùng lô script cảnh báo. Pedestrian chỉ có 5–13 box
 - **Không có xu hướng chung theo khoảng cách.** Tỉ lệ cờ không tăng đều theo khoảng cách ở mọi lô. lo6 cao ở mọi dải vì lỗi L-Z cả lô.
 - **Ô gần có ít box.** Dải 0–10 m chỉ có 13–22 box mỗi lô, nên tỉ lệ dao động mạnh (ví dụ lo4 77 % = 10/13).
 
-**2d. Lỗi xác nhận và nghi vấn từ 27 box đã mở.** Đây là số đếm trên mẫu nhỏ, có chọn lọc (lo4, lo6 mở các box mà script nghi). **Không phải tỉ lệ lỗi của lô hay của dataset.**
+**2d. Lỗi xác nhận và nghi vấn từ 27 box đã mở (số tạm, chưa đối chiếu `audit_log.csv`).** Đây là mẫu nhỏ, có chủ đích: lo4 và lo6 mở các box mà script nghi, lo3 và lo5 mở để kiểm hướng. **Không phải tỉ lệ lỗi của lô hay của dataset.**
 
 | Lô | Người mở (vòng) | Box mở | Lỗi xác nhận | Nghi vấn (không tính) | OK / khác |
 |---|---|---:|---|---|---|
@@ -76,16 +124,24 @@ Các ô in đậm trùng lô script cảnh báo. Pedestrian chỉ có 5–13 box
 | lo6 | P1 (V2) 5 + P2 (V3) 2 | 7 | V2: 5/5 đáy hở (Car 3, Cyclist 2, thuộc L-Z) | – | V3 sau sửa: 2/2 đạt (s04f47 p6 Car, s01f43 p7 Cyclist; đáy sát mặt đường, hở < 0,3 m; P1 xác nhận) |
 | **Cộng** | | **27** | lỗi lẻ: E1 1, E2 1, E3 1, E6 4, E7 2; lỗi lô: L-SIZE lo4 (3 box E3), L-Z lo6 (5 box) | 4 | |
 
-`audit_log.csv` (P2) chưa có trên nhánh nào của repo và không có trên máy P3. Các số trong bảng lấy từ kết quả các thành viên gửi và từ kết luận của P1. Tổng 27 box khớp sổ lượt P2 báo (27/40) [CHỜ đối chiếu từng dòng].
+Theo vòng, có 25 box mở ở vòng 2 (trước sửa):
+- **16/25** có ít nhất một lỗi xác nhận.
+- **4/25** là nghi vấn.
+- **4/25** OK: lo2 p10, p11; lo3 p15 đúng hướng; lo5 p3.
+- **1/25** chưa rõ: lo1 p27.
 
-**2e. Trước và sau sửa (6 lô).** Nguồn: `batch_report.json` (trước sửa), `batch_report_sau_sua.json` và `fix_log.csv` trên nhánh P4 `quan/day25-data-qc` (commit `168d7d8`), P3 đối chiếu chỉ đọc.
+Vòng 3 (sau sửa) mới có lo6: **2/2 đạt**. Vòng 3 lo4 (2 Car) chưa có kết quả [CHỜ P4].
+
+`audit_log.csv` (P2) chưa có trên nhánh nào của repo và không có trên máy P3. Số trong bảng lấy từ kết quả các thành viên gửi và kết luận của P1. Tổng 27 box khớp sổ lượt P2 báo (27/40), nhưng chưa đối chiếu từng dòng [CHỜ `audit_log.csv`].
+
+**2e. Trước và sau sửa (6 lô).** Nguồn: `batch_report.json` (trước sửa); `batch_report_sau_sua.json`, `fix_log.csv`, `lo4_fixed.json`, `lo6_fixed.json` trên nhánh P4 `quan/day25-data-qc` (commit `e8bc0e0`; bản P4 gửi trong Downloads trùng checksum). P3 đối chiếu chỉ đọc. `fix_log.csv` có 4 dòng: lo6 Car, Cyclist, Pedestrian (`dz −0,44`, `rechecked` = p6 s04f47, p7 s01f43) và lo4 Car (scale, `rechecked` còn trống).
 
 | Lô | Cờ trước | Quyết định (P1) | Đã sửa | Cờ sau | Vòng 3 | Còn lại |
 |---|---|---|---|---|---|---|
 | lo1 | L-XY | Hold, không sửa | không | L-XY (không đổi) | không mở | box ma chưa mở trong lô |
 | lo2 | L-SIZE | L-NONE (cảnh báo nhầm), không sửa | không | L-SIZE (vẫn cờ nhầm) | không mở | E3 p12, E7 p23 lỗi lẻ |
 | lo3 | L-NONE | L-NONE, không sửa | không | L-NONE | không mở | 3 box nghi vấn |
-| lo4 | L-SIZE | L-SIZE, sửa Car `--scale-l 1.141 --scale-w 1.168 --scale-h 1.174 --keep-base` | **chưa có kết quả** (chưa có `lo4_fixed.json`, `fix_log.csv` chưa có dòng lo4) | L-SIZE (file sau sửa vẫn là lo4 gốc) | [CHỜ P4 kiểm 2 Car] | E2 p28 (`--keep-base` không sửa); Cyclist p14 nghi vấn |
+| lo4 | L-SIZE | L-SIZE, sửa Car `--scale-l 1.141 --scale-w 1.168 --scale-h 1.174 --keep-base` | **có**, `lo4_fixed.json`, 170 → 170 box, chỉ 135 Car | **L-NONE** | [CHỜ P4 kiểm 2 Car] | 45 % Car vẫn ngoài Bảng 4.3; E2 p28 (`--keep-base` không sửa); Cyclist p14 nghi vấn |
 | lo5 | L-NONE | L-NONE, không sửa | không | L-NONE | không mở | E1, 2 E6 lỗi lẻ |
 | lo6 | L-Z | `dz −0,44` Car, Cyclist, Pedestrian | **có**, `lo6_fixed.json`, 192 → 192 box, cả 3 class | **L-Z vẫn còn** (do Pedestrian) | **đạt 2/2** (Car p6 s04f47, Cyclist p7 s01f43; P1 xác nhận); không có box Pedestrian | Pedestrian đã sửa nhưng còn +0,43 m; ≈ 10/56 Cyclist sát đất có thể bị hạ chìm |
 
@@ -98,18 +154,42 @@ lo6, chỉ số trước → sau sửa:
 | Số box sửa | 128 | 59 | 5 |
 | Vòng 3 | p6 s04f47: đạt | p7 s01f43: đạt | không kiểm |
 
+lo4, chỉ số trước → sau sửa (`batch_report_sau_sua.json`):
+
+| Chỉ số Car (n = 135) | Trước | Sau | Các lô khác |
+|---|---:|---:|---:|
+| Dài / điển hình (median) | 0,801 | **0,914** | 0,914 |
+| Rộng / điển hình | 0,826 | **0,964** | 0,965 |
+| Cao / điển hình | 0,822 | **0,965** | 0,965 |
+| Car trong Bảng 4.3 | 0 % (0/135) | **54,8 % (74/135)** | 57,5 % |
+| Đáy Car (median, m) | −1,699 | −1,699 (giữ đáy) | |
+| Cờ E3 cả lô | 28,8 % | 1,2 % | |
+
+Cyclist lo4 (n = 30) không đổi (dài 0,746, rộng 0,685, cao 1,041; 96,7 % trong Bảng 4.3), đúng quyết định không sửa Cyclist.
+
+P3 kiểm 3 box Car đã mở trong `lo4_fixed.json`: số đo sau sửa bằng số đo trước nhân hệ số, đáy giữ nguyên.
+
+| Box | Trước sửa (m) | Sau sửa (m) | Trong Bảng 4.3? |
+|---|---|---|---|
+| s02f27 p5 | 3,54 × 1,54 × 1,38 | 4,04 × 1,80 × 1,62 | có |
+| s02f06 p31 | 3,52 × 1,57 × 1,31 | 4,01 × 1,83 × 1,53 | có |
+| s03f52 p28 | 3,54 × 1,41 × 1,30 | 4,04 × 1,64 × 1,53 | **không**: rộng 1,64 < 1,7 m; đáy vẫn −2,58 m (E2, TK-9) |
+
+Sau sửa, kích thước là kết quả của phép nhân hệ số. 61/135 Car (45 %) vẫn ngoài Bảng 4.3. Chưa có ai mở box xem kích thước mới có khớp xe thật hay không.
+
 Thay đổi khác do sửa:
 - **Cờ cả lô lo6:** E2 70,3 % → 37,0 %; E6 4,2 % → 3,1 % (hạ box làm thay đổi số điểm rơi vào box).
-- **Các lô không sửa:** không lô nào đổi cờ, số box giữ nguyên. Chỉ cột "median các lô khác" thay đổi, vì lo6 nằm trong phép so chéo. Đây là thay đổi dự kiến.
+- **Cờ cả lô lo4:** E2 30,6 % → 31,8 %; E6 5,3 % → 1,8 % (box lớn hơn chứa thêm điểm).
+- **Các lô không sửa:** không lô nào đổi cờ, số box giữ nguyên (lo1 L-XY, lo2 L-SIZE, lo3 L-NONE, lo5 L-NONE). Chỉ cột "median các lô khác" thay đổi, vì lo6 nằm trong phép so chéo. Đây là thay đổi dự kiến.
 
-Trạng thái: lo6 đã quyết định, đã sửa cả 3 class, đã nghiệm thu cho Car và Cyclist (script hết cờ, vòng 3 đạt 2/2, P1 xác nhận). Pedestrian đã sửa nhưng **chưa đạt**: còn lệch +0,43 m, vòng 3 không có box Pedestrian nên không dùng kết quả vòng 3 cho class này. lo4 đã quyết định sửa, nhưng **chưa sửa và chưa nghiệm thu**.
+Trạng thái: lo6 đã quyết định, đã sửa cả 3 class, đã nghiệm thu cho Car và Cyclist (script hết cờ, vòng 3 đạt 2/2, P1 xác nhận). Pedestrian đã sửa nhưng **chưa đạt**: còn lệch +0,43 m, vòng 3 không có box Pedestrian nên không dùng kết quả vòng 3 cho class này. lo4 đã quyết định sửa, **đã sửa Car**, script hết cờ cấp lô (L-NONE), nhưng **chưa nghiệm thu vòng 3**. Không kết luận cả 135 box đạt guideline.
 
 ## 3. Nguyên nhân gốc
 
 | Batch | Nguyên nhân (nhãn / model / cảm biến / quy trình) | Bằng chứng |
 |---|---|---|
 | lo6 | **Quy trình** xuất lô: cả lô bị nâng độ cao, không phải model (các lô khác cùng model không lệch) | Đáy − mặt đất Car +0,52 m, Cyclist +0,55 m, các lô khác +0,08/+0,12 → hai class cùng chênh +0,44 m. Đáy so với mốc README (không dùng LiDAR) Car +0,51 m. P1 mở 5/5 box đều hở đáy. Sau `dz −0,44`, Car và Cyclist về mức các lô khác, vòng 3 đạt 2/2 (2e) |
-| lo4 | **Quy trình** xuất lô: hệ số kích thước sai, chỉ lo4 lệch (P1 chốt L-SIZE) | Car dài/rộng/cao bằng 0,80/0,83/0,82 lần điển hình, các lô khác 0,91/0,96/0,96. Các lô khác lớn hơn lo4 ×1,141/×1,168/×1,174 (khoảng 14–17 %). 0 % Car trong Bảng 4.3 (lô khác 57 %). Mở box: 3/3 Car E3, 2/3 tràn điểm 4 cạnh (có hạn chế, xem `script_note.md` mục 2). Cyclist p14 không co |
+| lo4 | **Quy trình** xuất lô: hệ số kích thước sai, chỉ lo4 lệch (P1 chốt L-SIZE) | Car dài/rộng/cao bằng 0,80/0,83/0,82 lần điển hình, các lô khác 0,91/0,96/0,96. Các lô khác lớn hơn lo4 ×1,141/×1,168/×1,174 (khoảng 14–17 %). 0 % Car trong Bảng 4.3 (lô khác 57 %). Mở box: 3/3 Car E3, 2/3 tràn điểm 4 cạnh (có hạn chế, xem `script_note.md` mục 3). Cyclist p14 không co. Sau khi nhân hệ số, Car về 0,914/0,964/0,965, bằng các lô khác (2e) |
 | lo1, lo5 (+ nghi vấn lo3, lo4) | **Model:** box ma trên vật đứng yên, xuất hiện xuyên lô (P1 kết luận) | Xem đoạn dưới bảng |
 | lo2 | Không có lỗi cả lô (cảnh báo nhầm) | Chỉ chiều cao Cyclist lệch (0,87 so với 1,03), chiều rộng lại lớn hơn. Mở box: 1/3 Cyclist E3 |
 | lo3 | Không có lỗi cả lô thấy được (L-NONE) | 0/4 E1 xác nhận, 1/4 đúng hướng, 3/4 chưa xác định; không đạt 3/4 cho L-YAW. **0/4 E1 không có nghĩa 4 box đúng hướng** |
@@ -158,11 +238,11 @@ Day 24, nhóm kiểm lỗi người gán trên từng box. Day 25 kiểm lỗi l
 
 ## 5. Chưa xem
 
-- **lo4 sau sửa và vòng 3 lo4:** chưa có kết quả [CHỜ P4].
+- **Vòng 3 lo4:** 2 box Car sau sửa chưa có kết quả [CHỜ P4]. 61/135 Car lo4 vẫn ngoài Bảng 4.3 sau sửa; chưa mở box xem kích thước mới có khớp xe thật không.
 - **lo6 Pedestrian:** đã sửa `dz −0,44` (+0,873 → +0,433 m) nhưng vẫn lệch; n = 5, chưa mở box Pedestrian để biết phần còn lại là lỗi hay nhiễu. ≈ 10/56 Cyclist vốn sát đất có thể bị hạ chìm 0,44 m; chưa mở kiểm.
 - **4 box nghi vấn** (lo3 p13, p6, p18; lo4 p14): chưa đủ bằng chứng, không mở thêm (giới hạn lượt). Chưa ghi loại vật bị đặt box ở lo3, lo4, lo5.
 - **lo1 p27/900:** không có trong kết luận cuối [CHỜ `audit_log.csv`].
-- **Cờ script theo class × khoảng cách** cho lo1–lo4 và lo6: máy P3 chỉ có data lo5 [CHỜ P4].
+- **Cờ script theo class × khoảng cách sau sửa:** bảng 2a là trước sửa. Chưa có bảng tương ứng cho lo4, lo6 sau sửa (chỉ có tỉ lệ cờ cả lô ở 2e).
 - **Lật 180° cả lô** ở các lô không mở box kiểm hướng; yaw lệch đều ở các lô có độ trải PCA > 20° (5/6 lô).
 - **Truck, Bus:** dưới 5 box hoặc chỉ có ở một lô, không so chéo được.
 - **E4 sai class, E5 thiếu box:** script không đo; chỉ thấy khi QC (T6).
