@@ -1,61 +1,61 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
-lo1,s01f29,p8,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s01f29,p10,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s01f29,p13,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s01f29,p34,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s01f59,p1,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s01f59,p12,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s01f59,p19,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s01f59,p23,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s03f49,p37,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s04f15,p14,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s05f39,p7,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s05f39,p38,Pedestrian,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo2,s01f05,p12,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p5,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p23,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p24,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p31,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s02f22,p5,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s02f22,p18,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p12,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p18,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p21,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo3,s01f33,p10,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s01f33,p14,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f12,p2,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f12,p3,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f12,p5,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f12,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f12,p9,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f12,p22,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f24,p30,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo4,s02f06,p4,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo4,s02f06,p13,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo4,s02f06,p25,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo4,s02f27,p11,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo4,s02f27,p16,Cyclist,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo4,s03f52,p4,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo4,s03f52,p14,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo4,s03f52,p38,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo4,s04f07,p2,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo4,s04f07,p24,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo4,s04f27,p2,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo4,s05f09,p24,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,,,,
-lo5,s01f40,p20,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s02f33,p3,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s02f33,p6,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s04f13,p10,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s04f13,p16,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s04f58,p15,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s04f58,p18,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s05f19,p19,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s05f19,p31,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo6,s01f56,p30,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,,,,
-lo6,s01f56,p36,Pedestrian,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,,,,
-lo6,s02f34,p21,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,,,,
-lo6,s03f57,p12,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,,,,
-lo6,s03f57,p15,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,,,,
-lo6,s03f57,p38,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,,,,
-lo6,s04f47,p17,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,,,,
-lo6,s05f41,p12,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,,,,
+lo1,s01f29,p8,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,OK,,
+lo1,s01f29,p10,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,E6,nang,"Box ma: gán vào bụi cây, không có xe (xem LiDAR + camera)."
+lo1,s01f29,p13,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,OK,,
+lo1,s01f29,p34,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,E3,chinh,"Rộng 1,68 m, dưới 1,7 m của Bảng 4.3 khoảng 1%."
+lo1,s01f59,p1,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,OK,,
+lo1,s01f59,p12,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,OK,,
+lo1,s01f59,p19,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,OK,,
+lo1,s01f59,p23,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,E3,chinh,"3,65 × 1,67 × 1,32 m, cả 3 chiều dưới Bảng 4.3 (Car 3,8–5,3 × 1,7–2,1 × 1,4–2,1)."
+lo1,s03f49,p37,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,E6,nang,"Box ma: camera không thấy xe, LiDAR chỉ 14 điểm ở 29 m."
+lo1,s04f15,p14,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,E6,nang,"Box ma: không có xe, 0 điểm LiDAR trong box."
+lo1,s05f39,p7,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,E6,nang,"Box ma: không phải xe, trong box chỉ có điểm mặt đường."
+lo1,s05f39,p38,Pedestrian,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P2,OK,,
+lo2,s01f05,p12,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,chinh,"Cyclist cao 1,35 m, dưới 1,4 m của Bảng 4.3."
+lo2,s01f44,p5,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,chinh,"Rộng 1,59 m, dưới 1,7 m của Bảng 4.3."
+lo2,s01f44,p23,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E7,chinh,"Tâm lệch khoảng 0,45 m (cùng kết quả audit vòng 2, lô không sửa)."
+lo2,s01f44,p24,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,chinh,"Rộng 1,58 m, dưới 1,7 m của Bảng 4.3."
+lo2,s01f44,p31,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,
+lo2,s02f22,p5,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,
+lo2,s02f22,p18,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,
+lo2,s04f12,p12,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,
+lo2,s04f12,p18,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,
+lo2,s05f28,p21,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E6,nang,"Box ma: không có xe; LiDAR chỉ 17 điểm ở độ cao 1,25–1,47 m, phần dưới trống."
+lo3,s01f33,p10,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P3,OK,,"pp_id 809, task #41 lo3. Đúng vật, đúng hướng, 87 điểm. Đáy hở 15–20 cm, dưới ngưỡng E2 0,3 m (README) nên OK; cờ E2 của script không xác nhận."
+lo3,s01f33,p14,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P3,E6,nang,"pp_id 186, task #41 lo3. Box ma đặt trên xe thu dữ liệu (ego), không có Car độc lập; tâm cách gốc 0,9 m. P3 xác nhận E6 nang khi QC T6; P1 chỉ đối chiếu số liệu (TK-10)."
+lo3,s05f12,p2,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P3,OK,,"pp_id 299, task #41 lo3. Box đúng."
+lo3,s05f12,p3,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P3,E3,chinh,"pp_id 725, task #41 lo3. Đúng vật. Đỉnh box dư 35–38 cm, đáy hở ~10 cm: box cao 1,46 m so với xe ~1,20 m, lệch ~21–24% > 15% (README E3). Đáy hở dưới ngưỡng E2 0,3 m."
+lo3,s05f12,p5,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P3,OK,,"pp_id 906, task #41 lo3. Box đúng."
+lo3,s05f12,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P3,OK,,"pp_id 591, task #41 lo3. Box đúng."
+lo3,s05f12,p9,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,"pp_id 563; kết luận P4: E6 nang; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo3,s05f12,p22,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,"pp_id 13; kết luận P4: OK; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo3,s05f24,p30,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E1,nang,"pp_id 212; kết luận P4: E1 nang; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s02f06,p4,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,E6,nang,"pp_id 618; kết luận P4: E6 nang; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s02f06,p13,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,E6,nang,"pp_id 751; kết luận P4: E6 nang; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s02f06,p25,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,E6,nang,"pp_id 390; kết luận P4: E6 nang; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s02f27,p11,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,E6,nang,"pp_id 452; kết luận P4: E6 nang; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s02f27,p16,Cyclist,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,E6,nang,"pp_id 501; kết luận P4: E6 nang; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s03f52,p4,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,E6,nang,"pp_id 702; kết luận P4: E6 nang; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s03f52,p14,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,E3,chinh,"pp_id 792; kết luận P4: E3 chinh; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s03f52,p38,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,E6,nang,"pp_id 341; kết luận P4: E6 nang; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s04f07,p2,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,E6,nang,"pp_id 698; kết luận P4: E6 nang; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s04f07,p24,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,OK,,"pp_id 937; kết luận P4: OK; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s04f27,p2,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,OK,,"pp_id 883; kết luận P4: OK; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo4,s05f09,p24,Car,719de7d2506c3cb4f544c9f38e739737e7d58fb69befe210c962c7298353c068,P4,OK,,"pp_id 111; kết luận P4: OK; chấm bằng ảnh chiếu có AI hỗ trợ, chưa xem lại trong CVAT"
+lo5,s01f40,p20,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E6,nang,"pp_id 37. Box ma: 101 điểm thuộc dải cây bụi liên tục, không có cụm vật tách biệt; camera 06 không có người hoặc xe đạp. Kích thước và đáy bình thường nhưng vật không tồn tại."
+lo5,s02f33,p3,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E6,nang,"pp_id 917, Object ID 10376, score 0,29. Box ma: chỉ 3 điểm LiDAR; camera 08, 09 thấy bồn cây, bụi thấp, cột đèn, không có ô tô. Đáy lún khoảng 0,9 m (E2) ghi kèm; E6 là lỗi chính vì vật không tồn tại."
+lo5,s02f33,p6,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E6,nang,"pp_id 690. Box ma: cây sau lan can, không có cyclist. Hạn chế: camera tối, độ tin cậy trung bình (không phải xác nhận chắc chắn)."
+lo5,s04f13,p10,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,OK,,"pp_id 498. Xe thật; đáy hở 0,27 m, dưới ngưỡng E2 0,3 m (README); các tiêu chí khác đạt."
+lo5,s04f13,p16,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E6,nang,"SUV thấy được là pp 913 ở gần hơn; vị trí 42 m chỉ có tường rào; đáy hở khoảng 0,63 m. P3 kiểm tra lại bằng BEV và camera, đồng ý kết quả E6 của P4."
+lo5,s04f58,p15,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E6,nang,"pp_id 940. Box trùng p7 (pp_id 996, tâm cách 1,62 m) và đè lên tường rào; vật thật đã có box p7 nên p15 không ứng với vật riêng. README không có mã riêng cho box trùng; xếp E6 (box không có vật), không phải E7."
+lo5,s04f58,p18,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E6,nang,"pp_id 705. Box trùng xe p1 (pp_id 312), lệch về phía cảm biến khoảng 3,9 m; xe thật đã có box p1 nên p18 không ứng với vật riêng. README không có mã riêng cho box trùng; xếp E6, không phải E7."
+lo5,s05f19,p19,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E6,nang,"pp_id 388. Box ma: hàng cây bụi, không có cyclist."
+lo5,s05f19,p31,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E6,nang,"pp_id 754. Box ma: khóm cây, không có người. Kèm dấu hiệu E2: đáy hở khoảng 0,7 m (script +0,74 m); dài 1,01 m > 0,9 m Bảng 4.3."
+lo6,s01f56,p30,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,P2,E3,chinh,"Dài 3,60 m, dưới 3,8 m của Bảng 4.3 (bản đã sửa)."
+lo6,s01f56,p36,Pedestrian,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,P2,OK,,
+lo6,s02f34,p21,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,P2,E3,chinh,"3,65 × 1,61 m, dài và rộng dưới Bảng 4.3 (bản đã sửa)."
+lo6,s03f57,p12,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,P2,OK,,
+lo6,s03f57,p15,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,P2,E6,nang,"Box ma: không có xe, 1 điểm LiDAR ở 17 m (bản đã sửa)."
+lo6,s03f57,p38,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,P2,OK,,
+lo6,s04f47,p17,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,P2,E6,nang,"Box ma: gán vào hàng rào, không có xe (bản đã sửa)."
+lo6,s05f41,p12,Car,f48f2e0c3e932158ef2bd29fc6d2174e7db5f593603bc7ba860687c33075b322,P2,E3,chinh,"3,59 × 1,63 m, dưới Bảng 4.3 (bản đã sửa). Xe bus che nên camera không xác nhận được có xe; LiDAR có 42 điểm trải từ đáy lên 1,38 m nên không ghi E6."
