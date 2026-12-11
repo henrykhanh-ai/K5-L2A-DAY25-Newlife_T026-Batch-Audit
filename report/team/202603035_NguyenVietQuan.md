@@ -50,7 +50,7 @@ Nhóm Newlife_T026. Phần được giao trong `TEAM.md`:
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | lo4 s02f06 p4 (pp 618): từ OK đổi thành E6 | Xa 39 m, bị cây che, chỉ 21 điểm | Đã xem lại trong CVAT |
 
 Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu:
-- **QC lo4 của tôi (8/12 E6) chưa chắc.** P1 chỉ ra chỉ 1/8 box E6 gần trống (2 điểm); các box còn lại có từ 21 đến 252 điểm. Tôi chấm bằng ảnh chiếu có AI hỗ trợ và đã xem lại trong CVAT, nên P1 chọn Hold thay vì Rework. Tôi đồng ý: cần một người xem Top/Side và camera trước khi kết luận.
+- **QC lo4 của tôi (8/12 E6) còn được tranh luận.** P1 chỉ ra chỉ 1/8 box E6 gần trống (2 điểm), các box còn lại có 21–252 điểm. Tôi chấm bằng ảnh chiếu có AI hỗ trợ và sau đó xem lại trong CVAT. File gửi P1 khi đó ghi "chưa xem lại", nên P1 chọn Hold.
 - **lo5 s04f13 p16 (pp 408):** P3 lúc đầu thấy một SUV trùng khung box trên camera. Tôi giữ E6: tại vị trí box (khoảng 42 m) không thấy xe, chiếc SUV là xe gần hơn có box riêng (pp 913).
 
 ## 5. Bài học cá nhân
