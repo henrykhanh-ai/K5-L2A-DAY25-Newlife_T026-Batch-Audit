@@ -96,14 +96,21 @@ Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chi�
 ## Exit ticket
 
 1. **Lỗi cả lô của lô khác lỗi một box thế nào? Nêu một mã `L-*` và một số đo đủ để người khác xác minh kết luận của bạn.**
-   - Lỗi cả lô lặp trên cả một class và lệch rõ so với các lô khác cùng model. Lỗi một box chỉ xảy ra lẻ ở vài box.
-   - Ví dụ `L-SIZE` ở lo4: Car dài/rộng/cao bằng 0,801/0,826/0,822 lần kích thước điển hình, trong khi các lô khác là 0,914/0,965/0,965; 0/135 Car lo4 nằm trong Bảng 4.3. Người khác kiểm lại bằng `batch_report.json` (lo4, `size_*_car`, `inside_4_3_car`).
-   - Ngược lại, lo2 p12 Cyclist bị E3 (box dài 2,39 m so với vật ≈ 1,3 m) chỉ là lỗi một box. Lỗi đó không lặp, nên lô vẫn L-NONE.
+
+   Theo em, lỗi cả lô là lỗi lặp lại có hệ thống trên cùng một class và có sự khác biệt rõ so với các lô khác của cùng model. Lỗi một box chỉ là sai sót riêng lẻ, chưa đủ để kết luận cả lô bị lỗi.
+
+   Ví dụ, lo4 có `L-SIZE` vì chiều dài Car chỉ bằng 0,801 lần kích thước điển hình, trong khi các lô khác là 0,914. Trước sửa, 0/135 Car lo4 đạt kích thước theo Bảng 4.3. Có thể kiểm tra trong `batch_report.json`, tại các trường `size_*_car` và `inside_4_3_car`.
+
+   Ngược lại, lo2 chỉ có 1/3 Cyclist được mở xác nhận lỗi E3, chưa đủ ngưỡng 2/3 của nhóm để kết luận lỗi cả lô.
+
 2. **Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác? Nêu một chỉ số trước và sau sửa, và cách xác minh trên box khác.**
-   - Giữ khi chỉ số cả lô về mức các lô khác và các box chưa từng mở cũng đạt; hoàn tác nếu lô tệ hơn.
-   - lo4 sau khi nhân kích thước Car 1,141/1,168/1,174 (giữ đáy): chiều dài Car từ 0,801 lên 0,914 lần điển hình, Car trong Bảng 4.3 từ 0 % lên 54,8 %, script ra L-NONE.
-   - Xác minh trên box khác: vòng 3 mở 2 Car chưa mở ở vòng 2 (s05f09 p17, s02f27 p9) trên `lo4_fixed.json`, đạt 2/2.
-   - Hạn chế: p28 sau sửa vẫn rộng 1,64 m và đáy lún, nên tôi không coi cả 135 Car đã đạt.
+
+   Em sẽ giữ phép sửa khi các chỉ số được cải thiện và việc kiểm tra những box chưa từng mở cho thấy phép sửa có hiệu quả. Nếu kết quả xấu đi hoặc phát sinh lỗi mới nghiêm trọng thì cần xem xét hoàn tác.
+
+   Ở lo4, tỷ lệ Car đạt Bảng 4.3 tăng từ 0% lên 54,8% sau sửa. Nhóm kiểm tra hai box mới là p17 tại s05f09 và p9 tại s02f27 trên bản đã sửa, kết quả đạt 2/2.
+
+   Tuy nhiên, p28 vẫn có chiều rộng 1,64 m và đáy bị lún. Vì vậy, em chỉ kết luận phép sửa có cải thiện, không khẳng định toàn bộ Car đã đạt.
+
 3. **Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quyết định gì và ghi ở đâu?**
-   - Nhóm xem hết 7 box, chọn **Hold** và giữ Hold đến lúc nộp.
-   - Ghi `qc_shortfall` trong `diagnosis.json` (ví dụ "Còn 7 box trong bán kính 50 m sau sửa") cùng `root_cause`. Ghi seed và lý do trong `decision.md`.
+
+   Em sẽ kiểm tra hết 7 box và chọn Hold vì không đủ số mẫu QC theo quy định. Nhóm ghi `qc_shortfall` và `root_cause` trong `diagnosis.json`, đồng thời ghi seed và lý do chọn Hold trong `decision.md`. Không tự chuyển sang Release khi chưa đủ bằng chứng.
