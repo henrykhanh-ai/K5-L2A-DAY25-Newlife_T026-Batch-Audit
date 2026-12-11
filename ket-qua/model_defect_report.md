@@ -1,6 +1,6 @@
 # Báo cáo lỗi model · Nhóm Newlife_T026
 
-<!-- P3, 11/12 ~20:55. Bản khóa. Nguồn: audit_log.csv (P2, an/audit-log 03d415f; cột `fixed` lo4 theo 54c350b, PR #7); fix_log.csv, batch_report_sau_sua.json, lo4_fixed.json, lo6_fixed.json (P4, quan/day25-data-qc bef1666). Bổ sung sau nghiệm thu T5: box ma trên xe ego từ QC T6 (P1 xác nhận), TK-10. -->
+<!-- P3, 11/12 ~20:55. Bản khóa. Nguồn: audit_log.csv (P2, an/audit-log 03d415f; cột `fixed` lo4 theo 54c350b, PR #7); fix_log.csv, batch_report_sau_sua.json, lo4_fixed.json, lo6_fixed.json (P4, quan/day25-data-qc bef1666). Bổ sung sau nghiệm thu T5: box ma trên xe ego từ QC T6 (P3 xem; P1 đối chiếu số liệu), TK-10. -->
 
 ## 1. Tóm tắt
 
@@ -218,7 +218,7 @@ Trạng thái lo4: đã quyết định sửa, **đã sửa Car**, script hết 
 | lo2 | Không có lỗi cả lô (cảnh báo nhầm) | Chỉ chiều cao Cyclist lệch (0,87 so với 1,03), chiều rộng lại lớn hơn. Mở 3 Cyclist: 1 E3 (p12, box dài 2,39 m so với vật ≈ 1,3 m), 1 E7, 1 OK; Car đối chứng OK |
 | lo3 | Không có lỗi cả lô thấy được (L-NONE) | 0/4 E1 xác nhận, 1/4 đúng hướng, 3/4 chưa xác định; không đạt 3/4 cho L-YAW. **0/4 E1 không có nghĩa 4 box đúng hướng** |
 | cả 6 | **Model:** hồi quy kích thước Car thiên ngắn (TK-2) | Car dài = 0,91 × 4,42 m (median 5 lô không bị L-SIZE); chỉ 51–69 % Car trong Bảng 4.3 |
-| cả 6 | **Model:** box ma trên xe thu dữ liệu (ego), phát hiện ở QC T6 (TK-10) | 2 box xác nhận ở lo3; 32 box có tâm cách gốc < 3 m ở cả 6 lô là ứng viên, chưa mở. Xem đoạn "Box ma trên xe ego" |
+| cả 6 | **Model:** box ma trên xe thu dữ liệu (ego), phát hiện ở QC T6 (TK-10) | lo3: 1 box xác nhận (p14), 1 box nghi vấn (p8); 32 box có tâm cách gốc < 3 m ở cả 6 lô là ứng viên (đã gồm p14, p8), chưa mở. Xem đoạn "Box ma trên xe ego" |
 | lo1, lo2 | **Model:** lỗi lẻ tâm Cyclist lệch (TK-8) | Mỗi lô 1/4 box mở E7 (lo1 ≈ 0,3 m, lo2 ≈ 0,45 m); không lặp cả lô |
 
 Theo README, chỉ gọi là lỗi model khi lệch giống nhau ở nhiều lô; lệch riêng một lô là lỗi lô.
@@ -241,9 +241,11 @@ Nhận xét:
 - **Script không bắt được.** Cờ E6 chỉ dành cho box dưới 5 điểm LiDAR. Box ma đặt lên vật thật đứng yên có nhiều điểm nên lọt: 0/5.
 - **Chưa đủ bằng chứng cho nguyên nhân sâu hơn.** Báo cáo không kết luận box ma do thiếu dữ liệu train hay do kiến trúc model.
 
-**Box ma trên xe ego (bổ sung sau nghiệm thu T5, phát hiện ở QC T6, P1 xác nhận).** Đây là kiểu box ma khác với box ma trên vật ven đường ở trên: box Car đặt lên chính xe thu dữ liệu, tâm gần gốc tọa độ LiDAR.
+**Box ma trên xe ego (bổ sung sau nghiệm thu T5, phát hiện ở QC T6).** Đây là kiểu box ma khác với box ma trên vật ven đường ở trên: box Car đặt lên chính xe thu dữ liệu, tâm gần gốc tọa độ LiDAR.
 
-- **Đã xác nhận (2 box, lo3 s01f33, Car, E6 nang):** p14 (pp_id 186, Object ID 10135), tâm cách gốc 0,9 m, nằm trong mẫu QC (`qc.csv`); p8 (pp_id 342, Object ID 10129), tâm cách gốc 1,2 m, thấy khi xem frame này, ngoài mẫu QC nên không thêm vào `qc.csv`. Không có Car độc lập ở vị trí hai box. Script không cờ hai box này.
+- **Đã xác nhận (1 box):** lo3 s01f33 p14 Car (pp_id 186, Object ID 10135), E6 nang, do P3 xác nhận khi QC T6 (nằm trong mẫu `qc.csv`). Không có Car độc lập ở vị trí box.
+- **Nghi vấn (1 box):** lo3 s01f33 p8 Car (pp_id 342, Object ID 10129), nghi E6. P3 thấy dấu hiệu khi xem cùng frame nhưng chưa kết luận; ngoài mẫu QC nên không thêm vào `qc.csv`.
+- **Vai trò P1:** chỉ đối chiếu số liệu (tâm p14 cách gốc 0,9 m, p8 cách gốc 1,2 m, thống kê 32 box bên dưới), không trực tiếp xem hai box. Script không cờ p14, p8.
 - **Ứng viên (thống kê P1, P3 đối chiếu lại trên file nhãn):** số box có tâm cách gốc < 3 m.
 
 | Lô | lo1 | lo2 | lo3 | lo4 | lo5 | lo6 | Tổng |
@@ -251,8 +253,8 @@ Nhận xét:
 | Box tâm < 3 m | 7 | 1 | 7 | 5 | 5 | 7 | **32** |
 
 - 32 box gồm 31 Car, 1 Truck (lo2), có cả p14 và p8. Không box nào đã mở ở T4. Script không cờ E6 box nào (16 box có cờ E2, 5 box có cờ E3).
-- **Đọc số liệu:** lô nào cũng có box gần gốc, nên đây là dấu hiệu lỗi model xuyên cả 6 lô. Tuy vậy, chỉ p14 và p8 là box ma đã xác nhận. 30 box còn lại là nhóm cần xem, **không** được gọi là box ma.
-- **Không cộng dồn:** 2 box này không cộng vào 5 E6 vòng 2 của T4 và không tính vào 40 lượt audit (T6 là đợt QC riêng). lo3 vẫn Release theo P1.
+- **Đọc số liệu:** lô nào cũng có box gần gốc, nên đây là dấu hiệu lỗi model xuyên cả 6 lô. Tuy vậy, chỉ p14 là box ma đã xác nhận, p8 là nghi vấn. Kết luận: 1 xác nhận + 1 nghi vấn + nhóm 32 ứng viên gần gốc; p14 và p8 nằm trong 32, không cộng thành 34. 30 box còn lại **không** được gọi là box ma.
+- **Không cộng dồn:** p14 và p8 không cộng vào 5 E6 vòng 2 của T4 và không tính vào 40 lượt audit (T6 là đợt QC riêng). lo3 vẫn Release theo P1.
 - **Không sửa tự động:** nhóm không áp quy tắc xoá mọi box có tâm < 3 m, vì có thể xoá nhầm vật thật ở sát xe.
 - **Đề nghị cho đội model:** xem xét cơ chế loại điểm phản xạ của xe ego và vùng hình học thân xe quanh cảm biến. Kiểm chứng trên mẫu có vật thật ở gần cảm biến. Chưa có bằng chứng để kết luận nguyên nhân nằm ở dữ liệu huấn luyện.
 
@@ -266,7 +268,7 @@ Nhận xét:
 | E7 Cyclist lệch tâm lo1 p3, lo2 p23 | TK-8 (mới) | 2 E7 |
 | E2 p28 (P1 bổ sung) | TK-9 (mới) | 1 E2. Box này cũng có E3 nhưng E3 tính ở TK-4: một box, hai mã lỗi, không đếm trùng mã |
 | E1 lo5 (giữ) | TK-5 | 1 E1 |
-| E6 box ma trên xe ego (P1 bổ sung sau T6) | TK-10 (mới) | 2 E6 xác nhận ở lo3 (p14, p8), phát hiện ở QC T6; không cộng vào 5 E6 của T4. 32 box gần gốc là ứng viên, không đếm |
+| E6 box ma trên xe ego (P1 yêu cầu bổ sung sau T6) | TK-10 (mới) | 1 E6 xác nhận (lo3 p14, P3 khi QC T6) + 1 nghi vấn (lo3 p8); không cộng vào 5 E6 của T4. 32 box gần gốc (đã gồm p14, p8) là ứng viên, không đếm |
 | (ngoài gợi ý) Car ngắn, lỗi chung model | TK-2 | thống kê, không đếm box mở |
 
 Các box nghi vấn ở lo3 và lo4 không có phiếu. Lỗi E3 p12 ở lo2 đã xác nhận nhưng chưa có phiếu riêng (P1 không yêu cầu).
